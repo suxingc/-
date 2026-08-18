@@ -1,0 +1,1425 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI小说IP孵化平台</title>
+    <link rel="stylesheet" href="../styles/main.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 自定义标题栏 -->
+        <div class="titlebar">
+            <div class="titlebar-title">
+                <img class="titlebar-app-icon" src="../logo.png" alt="">
+                <span>AI小说IP孵化平台</span>
+                <span class="titlebar-version" id="app-version">v2.24.55-api</span>
+            </div>
+            <div class="titlebar-controls">
+                <button class="titlebar-btn" id="btn-minimize">
+                    <svg><use href="../assets/icons/menu-icons.svg#icon-minimize"></use></svg>
+                </button>
+                <button class="titlebar-btn" id="btn-maximize">
+                    <svg><use href="../assets/icons/menu-icons.svg#icon-maximize"></use></svg>
+                </button>
+                <button class="titlebar-btn close" id="btn-close">
+                    <svg><use href="../assets/icons/menu-icons.svg#icon-close"></use></svg>
+                </button>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <!-- 侧边栏菜单 -->
+            <div class="sidebar">
+                <div class="menu-item primary-menu-item" data-page="home" tabindex="0">
+                    <svg><use href="../assets/icons/menu-icons.svg#icon-home"></use></svg>
+                    <span>首页</span>
+                </div>
+                <div class="menu-group-label">创作流程</div>
+                <div class="menu-item primary-menu-item" data-page="creative-draw" tabindex="0">
+                    <svg><use href="../assets/icons/menu-icons.svg#icon-fusion"></use></svg>
+                    <span>灵感抽卡</span>
+                </div>
+                <div class="menu-item primary-menu-item" data-page="ip-incubator" tabindex="0">
+                    <svg><use href="../assets/icons/menu-icons.svg#icon-generate"></use></svg>
+                    <span>创意孵化</span>
+                </div>
+                <div class="menu-item primary-menu-item" data-page="settings" tabindex="0">
+                    <svg><use href="../assets/icons/menu-icons.svg#icon-settings"></use></svg>
+                    <span>小说设定</span>
+                </div>
+                <div class="menu-item primary-menu-item" data-page="rewrite" tabindex="0">
+                    <svg><use href="../assets/icons/menu-icons.svg#icon-rewrite"></use></svg>
+                    <span>素材拆解</span>
+                </div>
+                <div class="menu-item primary-menu-item" data-page="prompt-library" tabindex="0">
+                    <svg><use href="../assets/icons/menu-icons.svg#icon-plotbank"></use></svg>
+                    <span>提示词库</span>
+                </div>
+                <div class="menu-item primary-menu-item" data-page="chapter-studio" tabindex="0">
+                    <svg><use href="../assets/icons/menu-icons.svg#icon-outline"></use></svg>
+                    <span>章节创作台</span>
+                </div>
+                <div class="menu-item primary-menu-item" data-page="long-storyline" tabindex="0">
+                    <svg><use href="../assets/icons/menu-icons.svg#icon-outline"></use></svg>
+                    <span>长篇故事线</span>
+                </div>
+                <div class="menu-item primary-menu-item" data-page="review" tabindex="0">
+                    <svg><use href="../assets/icons/menu-icons.svg#icon-originality"></use></svg>
+                    <span>审核与修改</span>
+                </div>
+                <div class="menu-group-label">IP管理</div>
+                <div class="menu-item primary-menu-item" data-page="plotbank" tabindex="0">
+                    <svg><use href="../assets/icons/menu-icons.svg#icon-plotbank"></use></svg>
+                    <span>元素卡片库</span>
+                </div>
+                <div class="menu-group-label">作品改编</div>
+                <div class="menu-item primary-menu-item" data-page="storyboard" tabindex="0">
+                    <svg><use href="../assets/icons/menu-icons.svg#icon-storyboard"></use></svg>
+                    <span>漫画分镜</span>
+                </div>
+                <div class="menu-group-label">系统</div>
+                <div class="menu-item primary-menu-item" data-page="tools" tabindex="0">
+                    <svg><use href="../assets/icons/menu-icons.svg#icon-llm"></use></svg>
+                    <span>工具与设置</span>
+                </div>
+            </div>
+
+            <!-- 系统精灵 AI 宠物 -->
+
+            <!-- 内容区 -->
+            <div class="content-area">
+                <div class="page active" id="page-home">
+                    <div class="home-hero">
+                        <span class="home-badge">山竹实验室</span>
+                        <h1>AI小说IP孵化平台</h1>
+                        <p>输入一句创意，多智能体协作完成类型分析、世界观、人物、100章大纲、小说创作与漫画分镜。</p>
+                        <div class="home-actions">
+                            <button class="btn btn-primary quick-nav" data-target="ip-incubator">一句话孵化IP</button>
+                            <button class="btn btn-secondary quick-nav" data-target="chapter-studio">进入章节创作台</button>
+                            <button class="btn btn-secondary quick-nav" data-target="llm">配置 AI 服务</button>
+                        </div>
+                    </div>
+                    <div class="feature-grid">
+                        <div class="feature-card"><strong>题材与项目</strong><span>选择分类，创建本地项目，保存专属提示词。</span></div>
+                        <div class="feature-card"><strong>设定锁定</strong><span>人物状态、关系、境界和世界规则随章节持续传递。</span></div>
+                        <div class="feature-card"><strong>大纲到正文</strong><span>按章生成大纲和正文，自动读取前文保持衔接。</span></div>
+                        <div class="feature-card"><strong>仿写与续写</strong><span>学习节奏与结构，不复制原文句子和受保护表达。</span></div>
+                        <div class="feature-card"><strong>进度总览</strong><span>集中查看大纲、章节和最近生成文件。</span></div>
+                        <div class="feature-card"><strong>自备 API</strong><span>无登录、无扫码、无会员，支持云端及本地模型。</span></div>
+                    </div>
+                </div>
+
+                <div class="page ip-incubator-page" id="page-ip-incubator">
+                    <section class="ip-hero">
+                        <div>
+                            <span class="ip-kicker">STORY IDEA → PLOT SEED</span>
+                            <h1>把小说创意优化成可扩写的剧情种子</h1>
+                            <p>先明确本章要发生什么，再让AI拆结构、补因果和扩写；人物与世界设定可按需要单独孵化。</p>
+                        </div>
+                        <div class="ip-agent-orbit"><span>创意</span><span>角色</span><span>世界</span><span>剧情</span><strong>IP</strong></div>
+                    </section>
+
+                    <section class="card ip-project-card">
+                        <div class="ip-project-row">
+                            <label class="form-group"><span class="form-label">已有IP项目</span><select class="form-select" id="ip-project-select"><option value="">选择项目…</option></select></label>
+                            <label class="form-group"><span class="form-label">新项目名称</span><input class="form-input" id="ip-project-name" maxlength="80" placeholder="例如：机器人之心"></label>
+                        </div>
+                        <label class="form-group"><span class="form-label">小说剧情种子</span><textarea class="form-textarea ip-idea-input" id="ip-one-line-idea" rows="7" placeholder="写下主角、开场事件、异常或冲突、关键行动和章末方向。简短创意也可以交给AI优化扩写。"></textarea></label>
+                        <div class="ip-primary-actions">
+                            <button class="btn btn-primary" id="btn-ip-create-project">✅ 确认新建项目</button>
+                            <button class="btn btn-secondary" id="btn-ip-optimize-seed">✨ AI优化并扩写剧情种子</button>
+                            <button class="btn btn-secondary" id="btn-ip-save-idea">💾 保存剧情种子</button>
+                        </div>
+                    </section>
+
+                    
+                    <section class="card ip-import-card" hidden>
+                        <div class="ip-section-head"><div><small>IMPORT YOUR DRAFT</small><h2>📥 导入已写章节</h2></div><span id="ip-import-status">未导入</span></div>
+                        <div class="ip-import-file-row">
+                            <input type="file" id="ip-import-file" accept=".txt,.docx,.epub" style="display:none;">
+                            <button class="btn btn-secondary" id="btn-ip-import-pick">📂 选择章节文件</button>
+                            <span id="ip-import-file-name" class="page-hint">支持 TXT / DOCX / EPUB，自动识别章节</span>
+                        </div>
+                        <div id="ip-import-preview"></div>
+                        <div class="ip-project-row">
+                            <label class="form-group"><span class="form-label">导入到项目</span><select class="form-select" id="ip-import-project-select"><option value="__new__">＋ 新建项目…</option></select></label>
+                            <label class="form-group" id="ip-import-new-name-wrap" style="display:flex;"><span class="form-label">新项目名称</span><input class="form-input" id="ip-import-project-name" maxlength="80" placeholder="新项目名"></label>
+                        </div>
+                        <div class="ip-primary-actions">
+                            <button class="btn btn-primary" id="btn-ip-import-run">📥 导入章节</button>
+                            <button class="btn btn-secondary" id="btn-ip-import-rebuild" disabled>🧭 逆向重建设定档案</button>
+                            <button class="btn btn-secondary" id="btn-ip-import-outline" disabled>📋 解析生成下一章大纲</button>
+                        </div>
+                        <div class="ip-run-log" id="ip-import-log">等待导入…</div>
+                        <div class="ip-paste-divider" style="border-top:1px dashed var(--theme-border);margin:14px 0 10px;"></div>
+                        <div class="ip-paste-head" style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;"><div><small>PASTE &amp; SAVE</small><h4 style="margin:2px 0 0;">📋 粘贴保存章节</h4></div><span class="page-hint" style="font-size:12px;">直接粘贴已写好的正文，指定章节号保存，并可同步生成该章大纲</span></div>
+                        <label class="form-group"><span class="form-label">粘贴章节内容</span><textarea class="form-textarea" id="ip-paste-content" rows="6" placeholder="把已经写好的章节正文粘贴到这里…"></textarea></label>
+                        <div class="ip-project-row">
+                            <label class="form-group"><span class="form-label">章节号</span><input class="form-input" id="ip-paste-chapter-index" type="number" min="1" placeholder="留空自动续接"></label>
+                            <label class="form-group"><span class="form-label">章节名（留空自动提取）</span><input class="form-input" id="ip-paste-title" placeholder="例如：初入仙门"></label>
+                        </div>
+                        <div class="ip-primary-actions">
+                            <button class="btn btn-primary" id="btn-ip-paste-save">💾 保存为章节</button>
+                            <button class="btn btn-secondary" id="btn-ip-paste-sync" disabled>🔄 同步大纲</button>
+                        </div>
+                        <div class="ip-run-log" id="ip-paste-log">等待粘贴保存…</div>
+                    </section>
+
+                    <section class="card ip-qa-card">
+                        <div class="ip-section-head"><div><small>AI 问答工作台</small><h2>与AI讨论你的创意</h2></div><span id="ip-qa-status">等待对话</span></div>
+                        <div class="ip-qa-chat" id="ip-qa-chat" style="max-height:260px;overflow:auto;border:1px solid var(--theme-border);border-radius:10px;padding:10px;background:rgba(255,255,255,.6);"><div class="assistant-message">先在上方填写一句话创意并保存，然后可以在这里和AI对话完善想法。创意不满意可随时点「重新生成方向」。</div></div>
+                        <div style="display:flex;gap:8px;margin-top:10px;">
+                            <textarea class="form-textarea" id="ip-qa-input" rows="2" style="flex:1;" placeholder="例如：主角的性格太普通了，帮我设计一个有反差的身份……"></textarea>
+                            <div style="display:flex;flex-direction:column;gap:6px;justify-content:center;">
+                                <button class="btn btn-primary" id="btn-ip-qa-send">发送给AI</button>
+                                <button class="btn btn-secondary" id="btn-ip-qa-regen">🔄 重新生成方向</button>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="card ip-settings-handoff">
+                        <div><small>NEXT STEP</small><h2>剧情种子确认后直接扩写</h2><p>种子会直接送入第一章创作台，继续拆成剧情模块、生成章节大纲并扩写正文；其他设定需要时再单独孵化。</p></div>
+                        <div><span>以剧情种子为最高依据</span><button class="btn btn-primary" id="btn-ip-go-writing" type="button">进入章节创作台</button></div>
+                    </section>
+
+                </div>
+
+                <div class="page" id="page-creative-draw">
+                    <div class="page-header">
+                        <h1>🎰 灵感抽卡</h1>
+                        <p class="page-hint">没灵感时抽一组：主角 + 女主角 + 配角 + 地点 + 主题，随机组合成故事种子。锁定满意的卡，只重抽其余的；也可以点下方卡池直接指定。</p>
+                    </div>
+
+                    <section class="card">
+                        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+                            <button class="btn btn-primary" id="btn-draw-all">🎰 随机抽一组</button>
+                            <button class="btn btn-secondary" id="btn-draw-save">💾 保存本次抽卡</button>
+                            <button class="btn btn-secondary" id="btn-draw-copy">📋 复制创意</button>
+                            <button class="btn btn-secondary" id="btn-draw-to-ip">➡️ 填入创意孵化</button>
+                        </div>
+                        <div id="draw-board" class="draw-board" style="margin-top:14px;"></div>
+                        <div class="draw-seed-box" style="margin-top:14px;">
+                            <div class="form-label">✨ 故事种子（随机组合）</div>
+                            <textarea class="form-textarea" id="draw-seed" readonly rows="4" style="background:rgba(255,255,255,.55);"></textarea>
+                        </div>
+                        <div class="draw-history" id="draw-history" style="margin-top:14px;"></div>
+                    </section>
+
+                    <section class="card">
+                        <h3>🗃 卡池总览（点击卡片指定为当前抽中的卡）</h3>
+                        <div id="draw-decks" class="draw-decks" style="margin-top:10px;"></div>
+                    </section>
+                </div>
+
+                <div class="page workbench-page" id="page-workbench">
+                    <div class="workbench-shell">
+                        <header class="workbench-toolbar">
+                            <div>
+                                <span class="workbench-kicker">NOVEL PERSPECTIVE DESK</span>
+                                <h2>小说透视工作台</h2>
+                            </div>
+                            <label>小说项目<select class="form-select project-select" id="workbench-project"><option value="">选择小说项目…</option></select></label>
+                            <label class="workbench-volume-setting">每卷章节<input class="form-input" id="workbench-volume-size" type="number" value="30" min="5" max="200"></label>
+                            <button class="btn btn-secondary" id="btn-workbench-refresh">↻ 刷新</button>
+                            <button class="btn btn-secondary" id="btn-workbench-open-folder">打开作品目录</button>
+                            <button class="btn btn-primary" id="btn-workbench-generate">AI生成下一章</button>
+                        </header>
+
+                        <div class="workbench-grid">
+                            <aside class="workbench-library">
+                                <div class="workbench-panel-head">
+                                    <div><small>作品目录</small><strong id="workbench-project-label">请选择项目</strong></div>
+                                    <span id="workbench-chapter-count">0章</span>
+                                </div>
+                                <div class="workbench-legend"><span class="has-body">● 正文</span><span class="outline-only">● 仅大纲</span></div>
+                                <div class="workbench-chapter-tree" id="workbench-chapter-tree"><p class="workbench-empty">选择项目后显示卷章目录</p></div>
+                            </aside>
+
+                            <main class="workbench-editor">
+                                <div class="workbench-editor-head">
+                                    <div>
+                                        <small id="workbench-chapter-index">尚未选择章节</small>
+                                        <h3 id="workbench-chapter-title">正文与资料编辑区</h3>
+                                    </div>
+                                    <div class="workbench-status-row" id="workbench-status-row"></div>
+                                </div>
+
+                                <nav class="workbench-tabs" aria-label="章节资料">
+                                    <button class="active" data-workbench-tab="body">正文</button>
+                                    <button data-workbench-tab="outline">大纲</button>
+                                    <button data-workbench-tab="plan">剧情规划</button>
+                                    <button data-workbench-tab="state">状态追踪</button>
+                                    <button data-workbench-tab="world">世界状态</button>
+                                    <button data-workbench-tab="memory">记忆系统</button>
+                                    <button data-workbench-tab="archive-settings">章节设定</button>
+                                    <button data-workbench-tab="archive-relations">人物关系</button>
+                                    <button data-workbench-tab="archive-storyline">故事线</button>
+                                    <button data-workbench-tab="archive-direction">故事走向</button>
+                                    <button data-workbench-tab="params">参数设置</button>
+                                </nav>
+
+                                <section class="workbench-tab-panel active" data-workbench-panel="body">
+                                    <textarea id="workbench-body" class="workbench-document" placeholder="从左侧选择章节。只有大纲而没有正文的章节也会显示，可在此生成或手写正文。"></textarea>
+                                </section>
+                                <section class="workbench-tab-panel" data-workbench-panel="outline"><pre id="workbench-outline">本章暂无大纲</pre></section>
+                                <section class="workbench-tab-panel" data-workbench-panel="plan"><pre id="workbench-plan">本章暂无剧情规划</pre></section>
+                                <section class="workbench-tab-panel" data-workbench-panel="state"><pre id="workbench-state">暂无角色状态</pre></section>
+                                <section class="workbench-tab-panel" data-workbench-panel="world"><pre id="workbench-world">暂无世界状态</pre></section>
+                                <section class="workbench-tab-panel" data-workbench-panel="memory"><pre id="workbench-memory">暂无可用记忆</pre></section>
+                                <section class="workbench-tab-panel" data-workbench-panel="archive-settings"><pre id="workbench-archive-settings">暂无章节设定档案。在右侧AI助手选择「提炼章节设定」，AI返回后点「保存到章节档案」即可生成。</pre></section>
+                                <section class="workbench-tab-panel" data-workbench-panel="archive-relations"><pre id="workbench-archive-relations">暂无人物关系档案。在右侧AI助手选择「提炼人物关系」，AI返回后点「保存到章节档案」即可生成。</pre></section>
+                                <section class="workbench-tab-panel" data-workbench-panel="archive-storyline"><pre id="workbench-archive-storyline">暂无故事线档案。在右侧AI助手选择「提炼故事线」，AI返回后点「保存到章节档案」即可生成。</pre></section>
+                                <section class="workbench-tab-panel" data-workbench-panel="archive-direction"><pre id="workbench-archive-direction">暂无故事走向档案。在右侧AI助手选择「规划故事走向」，AI返回后点「保存到章节档案」即可生成。</pre></section>
+                                <section class="workbench-tab-panel" data-workbench-panel="params"><pre id="workbench-params">请选择项目</pre></section>
+
+                                <div class="workbench-editor-actions">
+                                    <button class="btn btn-primary" id="btn-workbench-save">保存正文</button>
+                                    <label class="check-row"><input type="checkbox" id="workbench-sync-outline" checked><span>保存后AI同步本章大纲</span></label>
+                                    <button class="btn btn-secondary" id="btn-workbench-edit-outline">编辑/生成大纲</button>
+                                    <button class="btn btn-secondary" id="btn-workbench-consistency">一致性检查</button>
+                                    <span id="workbench-save-status">尚未修改</span>
+                                </div>
+                                </main>
+
+                            </div>
+
+                        </div>
+                    </div>
+
+                <div class="page prompt-library-page" id="page-prompt-library">
+                    <section class="card prompt-library-hero">
+                        <div><span class="studio-kicker">WRITING PROMPT LIBRARY</span><h2>提示词库</h2><p>素材拆解生成的写作提示词会自动同步到这里，并按照场景、人物、对话、冲突、伏笔等类型长期积累。</p></div>
+                        <button class="btn btn-primary" id="btn-prompt-library-sync" type="button">同步素材解析提示词</button>
+                    </section>
+                    <section class="prompt-library-type-grid" id="prompt-library-type-list"><p class="page-hint">尚无提示词，请先到“素材拆解”分析章节。</p></section>
+                </div>
+
+                <div class="page chapter-studio-page" id="page-chapter-studio">
+                    <section class="card canvas-header">
+                        <div class="canvas-heading">
+                            <span class="studio-kicker">AI NOVEL STORY CANVAS</span>
+                            <h2>AI小说剧情创作画布</h2>
+                            <p>你负责剧情方向与结构，AI负责逐块扩写、关系分析、连续性衔接与章节融合。</p>
+                        </div>
+                        <div class="canvas-meta">
+                            <label class="form-label">小说项目<select class="form-select" id="canvas-project"><option value="">选择项目…</option></select></label>
+                            <label class="form-label">章节<input class="form-input" id="canvas-chapter-index" type="number" min="1" value="1"></label>
+                            <label class="form-label canvas-title-field">章节名<input class="form-input" id="canvas-chapter-title" placeholder="例如：模型预言彩虹"></label>
+                            <label class="form-label">目标字数<input class="form-input" id="canvas-target-words" type="number" min="500" max="20000" step="100" value="3000"></label>
+                        </div>
+                        <div class="canvas-status-row">
+                            <span class="canvas-status" id="canvas-status" aria-live="polite">请选择项目，开始导演本章剧情。</span>
+                            <span class="canvas-save-state" id="canvas-save-state">尚未加载</span>
+                        </div>
+                    </section>
+
+                    <section class="canvas-continuity-strip" aria-label="章节连续性摘要">
+                        <article><span>PREVIOUS</span><strong>上一章承接</strong><p id="canvas-previous-summary">选择章节后自动读取上一章正文。</p></article>
+                        <article><span>CURRENT</span><strong>当前章设计</strong><p id="canvas-current-summary">0 个剧情模块等待编排。</p></article>
+                        <article><span>NEXT</span><strong>下一章方向</strong><p id="canvas-next-summary">可在底部“连续性”中规划后续发展。</p></article>
+                    </section>
+
+                    <section class="canvas-overview-planner" aria-labelledby="canvas-overview-title">
+                        <div class="canvas-overview-copy">
+                            <span>CHAPTER STORY SEED</span>
+                            <h3 id="canvas-overview-title">作者书写本章剧情种子</h3>
+                            <p>先用约 200 字写清本章要发生的事；可以让 AI 按你的选择优化，再拆成下方“AI剧情 1、2、3…”。</p>
+                        </div>
+                        <label class="form-label canvas-overview-field">本章剧情种子
+                            <textarea class="form-textarea" id="canvas-story-overview" rows="7" placeholder="用约 200 字写下本章核心剧情、人物行动、冲突结果和结尾方向……"></textarea>
+                        </label>
+                        <div class="canvas-overview-actions">
+                            <span id="canvas-overview-meta" aria-live="polite">内容会自动保存，刷新页面不会丢失。</span>
+                            <div><button class="btn btn-secondary" id="btn-canvas-open-seed-optimizer" type="button">AI优化剧情种子</button><button class="btn btn-primary" id="btn-canvas-split-overview" type="button">AI拆分为剧情模块</button></div>
+                        </div>
+                    </section>
+
+                    <dialog class="seed-optimizer-dialog" id="canvas-seed-optimizer-dialog" aria-labelledby="canvas-seed-optimizer-title">
+                        <form method="dialog" class="seed-optimizer-card">
+                            <div class="seed-optimizer-head"><div><span>STORY SEED POLISH</span><h3 id="canvas-seed-optimizer-title">优化本章剧情种子</h3><p>AI只优化种子，不会提前扩写成章节正文。</p></div><button class="seed-dialog-close" id="btn-canvas-close-seed-optimizer" type="button" aria-label="关闭剧情种子优化窗口">×</button></div>
+                            <div class="seed-optimizer-meta"><label class="form-label">目标字数<input class="form-input" id="canvas-seed-target-words" type="number" min="80" max="1000" step="10" value="200"></label><span id="canvas-seed-word-status">当前 0 字 / 目标 200 字</span></div>
+                            <fieldset class="seed-option-fieldset"><legend>希望 AI 加强哪些内容（可多选）</legend><div class="seed-option-grid">
+                                <label class="seed-option"><input type="checkbox" value="增加自然且推动剧情的对话"><span>增加对话</span></label>
+                                <label class="seed-option"><input type="checkbox" value="增加有因果支撑的爽点"><span>增加爽点</span></label>
+                                <label class="seed-option"><input type="checkbox" value="埋下后续可回收的伏笔"><span>增加伏笔</span></label>
+                                <label class="seed-option"><input type="checkbox" value="强化本章高潮和爆发点"><span>增强高潮</span></label>
+                                <label class="seed-option"><input type="checkbox" value="强化人物面对的阻碍与冲突"><span>增强冲突</span></label>
+                                <label class="seed-option"><input type="checkbox" value="补足人物情绪和关系变化"><span>强化情感</span></label>
+                                <label class="seed-option"><input type="checkbox" value="丰富必要的场景、动作和细节"><span>丰富细节</span></label>
+                                <label class="seed-option"><input type="checkbox" value="优化开头吸引力和推进节奏"><span>优化节奏</span></label>
+                            </div></fieldset>
+                            <div class="seed-optimizer-basis">优化依据：当前剧情种子＋小说设定与连续性档案＋下方勾选项＋你的补充提示词。没有剧情种子时不会启动。</div>
+                            <label class="form-label">补充提示词（可选）<textarea class="form-textarea" id="canvas-seed-custom-instruction" rows="3" placeholder="例如：增加一段针锋相对的对话；高潮提前；不要增加新人物……"></textarea></label>
+                            <div class="seed-optimizer-actions"><button class="btn btn-secondary" id="btn-canvas-cancel-seed-optimizer" type="button">取消</button><button class="btn btn-danger" id="btn-canvas-stop-seed-optimizer" type="button" hidden>停止优化</button><button class="btn btn-primary" id="btn-canvas-optimize-seed" type="button">优化并替换剧情种子</button></div>
+                        </form>
+                    </dialog>
+
+                    <dialog class="plot-prompt-dialog" id="canvas-plot-prompt-dialog" aria-labelledby="canvas-plot-prompt-title">
+                        <form method="dialog" class="plot-prompt-card">
+                            <div class="seed-optimizer-head"><div><span>SUBPLOT PROMPT LIBRARY</span><h3 id="canvas-plot-prompt-title">按类型选择提示词</h3><p>这里只显示提示词类型；鼠标悬浮在类型上可查看完整提示词，点击即可用于当前子剧情。</p></div><button class="seed-dialog-close" id="btn-canvas-close-plot-prompt" type="button" aria-label="关闭剧情提示词窗口">×</button></div>
+                            <input id="canvas-plot-prompt-search" type="hidden"><button id="btn-canvas-sync-plot-prompts" type="button" hidden>同步</button>
+                            <div class="plot-prompt-type-tabs" id="canvas-plot-prompt-types" aria-label="剧情提示词类型"></div>
+                            <div class="plot-prompt-choice-list" id="canvas-plot-prompt-list" hidden></div>
+                        </form>
+                    </dialog>
+
+                    <section class="module-pair-board">
+                        <header class="pair-board-head">
+                            <div><span>AUTHOR MODULES</span><h3>作者手写剧情 <b id="canvas-module-count">0</b></h3><p>填写剧情碎片，拖动手柄可调整章节顺序。</p></div>
+                            <div><span>AI EXPANSION</span><h3>逐条 AI 扩写</h3><p>右侧与左侧严格一一对应，每条结果均可直接修改。</p></div>
+                            <div class="pair-board-actions">
+                                <span id="canvas-word-allocation-summary" aria-live="polite">预算 0 / 0 字</span>
+                                <label class="pair-total-words">本章总字数<input class="form-input" id="canvas-board-target-words" type="number" min="500" max="20000" step="100" value="3000"></label>
+                                <button class="btn btn-secondary" id="btn-canvas-allocate-words" type="button">AI分配字数</button>
+                                <button class="btn btn-primary" id="btn-canvas-expand-pending" type="button">一键扩写全部</button>
+                                <button class="btn btn-primary" id="btn-canvas-add-module" type="button">＋ 新增模块</button>
+                            </div>
+                        </header>
+                        <div class="canvas-expansion-progress" id="canvas-expansion-progress">
+                            <div class="canvas-expansion-progress-head"><strong>子剧情扩写进度</strong><span id="canvas-expansion-progress-text">尚无可扩写的子剧情</span></div>
+                            <div class="canvas-expansion-progress-track" role="progressbar" aria-label="子剧情扩写进度" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"><i id="canvas-expansion-progress-bar"></i></div>
+                        </div>
+                        <div class="module-pair-list" id="module-pair-list" aria-live="polite"></div>
+                    </section>
+
+                    <section class="canvas-action-dock">
+                        <div><span>CHAPTER COMPOSE</span><strong>子剧情扩写 → 串联章节大纲 → 按大纲生成正文</strong></div>
+                        <div class="canvas-dock-actions"><button class="btn btn-secondary" id="btn-canvas-inspect">检测剧情</button><button class="btn btn-secondary" id="btn-canvas-fuse">串联生成章节大纲</button><button class="btn btn-primary" id="btn-canvas-generate-prose">按大纲生成正文</button></div>
+                    </section>
+
+                    <section class="canvas-results">
+                        <nav class="canvas-tabs" aria-label="画布分析结果">
+                            <button class="active" data-canvas-tab="chapter">章节大纲与正文</button><button data-canvas-tab="timeline">剧情时间线</button><button data-canvas-tab="relations">剧情关系图</button><button data-canvas-tab="continuity">连续性</button><button data-canvas-tab="diagnostics">智能检测</button>
+                        </nav>
+                        <div class="canvas-result-panel active" data-canvas-panel="chapter">
+                            <div class="canvas-result-heading"><div><h3>完整章节大纲</h3><p>AI按时间、人物、因果和情绪递进，把所有子剧情串成可修改的章节大纲。</p></div><div class="canvas-result-actions"><button class="btn btn-secondary" id="btn-canvas-open-outline-folder">打开大纲文件夹</button></div></div>
+                            <textarea class="form-textarea canvas-chapter-outline-output" id="canvas-chapter-outline-output" placeholder="先扩写子剧情，再点击“串联生成章节大纲”。大纲可以继续手动修改。"></textarea>
+                            <div class="canvas-result-heading canvas-prose-heading"><div><h3>章节正文</h3><p>正文只根据上方确认后的章节大纲生成，并继承小说设定、上一章内容和本章目标字数。</p></div><div class="canvas-result-actions"><button class="btn btn-secondary" id="btn-canvas-open-chapter-folder">打开正文文件夹</button><button class="btn btn-secondary" type="button" data-open-page="reader" data-owner-page="chapter-studio">朗读章节</button><button class="btn btn-secondary" id="btn-canvas-save-chapter">保存章节正文</button><button class="btn btn-secondary" id="btn-canvas-send-review">保存并进入审核修改</button><button class="btn btn-primary" id="btn-canvas-complete-next">完成本章并生成下章大纲</button></div></div>
+                            <textarea class="form-textarea canvas-chapter-output" id="canvas-chapter-output" placeholder="点击“按大纲生成正文”后，正文将在这里生成。你可以继续手动修改。"></textarea>
+                            <section class="chapter-completion-panel" id="canvas-completion-panel" hidden>
+                                <div class="chapter-completion-head"><div><h4>本章续写档案</h4><p id="canvas-completion-status">完成本章后，系统会自动整理并供下一章调用。</p></div><button class="btn btn-secondary" id="btn-canvas-enter-next" type="button">进入下一章继续创作</button></div>
+                                <div class="chapter-archive-grid"><article><span>剧情故事线</span><p id="canvas-completion-storyline"></p></article><article><span>人物关系</span><p id="canvas-completion-relations"></p></article><article><span>人物剧情与状态</span><p id="canvas-completion-character-plots"></p></article></div>
+                                <label class="form-label">已生成的下一章大纲<textarea class="form-textarea" id="canvas-next-outline-output" rows="8" readonly></textarea></label>
+                            </section>
+                        </div>
+                        <div class="canvas-result-panel" data-canvas-panel="timeline"><div id="canvas-timeline" class="canvas-timeline"></div></div>
+                        <div class="canvas-result-panel" data-canvas-panel="relations"><div id="canvas-relations" class="canvas-relations"></div></div>
+                        <div class="canvas-result-panel" data-canvas-panel="continuity">
+                            <div id="canvas-continuity" class="canvas-continuity-detail"></div>
+                            <label class="form-label">下一章发展方向<textarea class="form-textarea" id="canvas-next-plan" placeholder="记录后续发展、新冲突或需要埋下的伏笔。"></textarea></label>
+                        </div>
+                        <div class="canvas-result-panel" data-canvas-panel="diagnostics"><div id="canvas-diagnostics" class="canvas-diagnostics"></div></div>
+                    </section>
+                </div>
+
+                <div class="page long-storyline-page" id="page-long-storyline">
+                    <section class="card long-storyline-header">
+                        <div><span class="studio-kicker">CHAPTER STORYLINE</span><h2>逐章故事线</h2><p>章节完成后由 AI 自动提取并显示；后续章节自动参考故事线、上一章正文和上一章大纲续写。</p></div>
+                        <div class="long-storyline-toolbar"><label class="form-label">小说项目<select class="form-select" id="long-storyline-project"><option value="">选择项目…</option></select></label><button class="btn btn-primary" id="btn-long-storyline-refresh" type="button">刷新故事线</button></div>
+                        <div class="canvas-status" id="long-storyline-status" aria-live="polite">请选择项目。</div>
+                    </section>
+                    <section class="long-storyline-stats" id="long-storyline-stats"></section>
+                    <section class="long-storyline-workspace">
+                        <aside class="card long-storyline-arc-nav"><h3>逐章故事线</h3><p>一章一条故事线，按章节顺序归档。</p><div id="long-storyline-arcs"></div></aside>
+                        <main class="card long-storyline-arc-editor">
+                            <div class="long-storyline-section-head"><div><span>CHAPTER LINE</span><h3 id="long-storyline-arc-title">选择一个章节</h3></div><span class="page-hint">AI 自动提取</span></div>
+                            <label class="form-label">本章故事线（2—4句话）<textarea class="form-textarea" id="long-storyline-arc-summary" rows="6" readonly placeholder="章节完成后，AI 会自动提取关键事件链并显示在这里。"></textarea></label>
+                        </main>
+                    </section>
+                </div>
+
+                <div class="page review-page" id="page-review">
+                    <section class="card review-header">
+                        <div>
+                            <span class="studio-kicker">REVIEW & REVISION</span>
+                            <h2>审核与修改</h2>
+                            <p>基于公开平台规范进行投稿前本地检查，并支持对选中文本进行定向优化。</p>
+                        </div>
+                        <div class="review-filter-grid">
+                            <label class="form-label">小说项目<select class="form-select" id="review-project"><option value="">选择项目…</option></select></label>
+                            <label class="form-label">章节号<input class="form-input" id="review-chapter" type="number" min="1" value="1"></label>
+                            <label class="form-label">审稿方式<select class="form-select" id="review-strategy"><option value="comprehensive">综合审稿</option><option value="deslop">去AI味诊断</option><option value="long">长篇连载审稿</option><option value="short">短篇投稿审稿</option></select></label>
+                            <label class="form-label">投稿参考<select class="form-select" id="review-platform"><option value="general">通用网络小说</option><option value="fanqie">番茄小说</option><option value="qidian">起点中文网</option><option value="jjwxc">晋江文学城</option><option value="zhihu">知乎盐言短篇</option></select></label>
+                        </div>
+                        <div class="review-command-bar">
+                            <button class="btn btn-secondary" id="btn-review-load">载入章节</button>
+                            <button class="btn btn-secondary" id="btn-review-local">本地快速检查</button>
+                            <button class="btn btn-primary" id="btn-review-ai">AI审查原文</button>
+                            <button class="btn btn-secondary" id="btn-review-save">保存修改</button>
+                            <button class="btn btn-secondary" id="btn-review-open-outline-folder">打开大纲文件夹</button>
+                            <button class="btn btn-secondary" id="btn-review-open-chapter-folder">打开正文文件夹</button>
+                            <button class="btn btn-secondary" type="button" data-open-page="consistency" data-owner-page="review">一致性检查</button>
+                        </div>
+                    </section>
+
+                    <section class="review-workspace review-workspace-simple">
+                        <main class="card review-editor-panel">
+                            <div class="review-panel-title"><div><h3>原文 → 人工抄写修改稿</h3><p>边抄边改，人工稿自动保存。完成后让 AI 对比差异，持续更新项目专属写作 Skill。</p></div><span id="review-word-count">0字</span></div>
+                            <div class="review-primary-flow">
+                                <label>原文（只读）<textarea class="form-textarea review-editor" id="review-original-editor" readonly spellcheck="false" placeholder="载入章节后显示原始正文……"></textarea></label>
+                                <label>人工抄写修改稿<textarea class="form-textarea review-editor" id="review-editor" spellcheck="false" placeholder="请在这里重新抄写并人工修改；未完成的内容会自动保存，下次可继续……"></textarea></label>
+                            </div>
+                            <div class="review-main-actions"><span id="review-selection-status">人工稿会自动保存；AI将对比原文与人工稿，生成分类提示词并同步到提示词库和章节创作台。</span><button class="btn btn-secondary" id="btn-review-copy-original" type="button">复制原文作为抄写起点</button><button class="btn btn-secondary" id="btn-review-compare-revision" type="button">对比文笔并生成分类提示词</button><button class="btn btn-primary" id="btn-review-overwrite">完成抄写并覆盖正文</button></div>
+                            <details class="review-advanced-tools"><summary>大纲与局部精修（需要时展开）</summary>
+                            <div class="review-dual-editors">
+                                <section class="review-outline-editor"><div class="review-panel-title"><div><h3>章节大纲</h3><p>可直接修改；保存后用于优化本章正文。</p></div><span id="review-outline-status">未载入</span></div><textarea class="form-textarea review-editor" id="review-outline-editor" spellcheck="false" placeholder="选择项目和章节后载入大纲……"></textarea><div class="review-outline-actions"><button class="btn btn-secondary" id="btn-review-save-outline">保存大纲</button><button class="btn btn-primary" id="btn-review-optimize-by-outline">按大纲优化正文</button></div></section>
+                            </div>
+                            <div class="review-selection-tools">
+                                <label class="form-label">修改方式<select class="form-select" id="review-mode"><option value="natural">降低AI腔，表达更自然</option><option value="polish">润色文笔</option><option value="dialogue">优化人物对话</option><option value="scene">增强场景画面</option><option value="logic">修复剧情逻辑</option><option value="compress">压缩重复与水文</option></select></label>
+                                <label class="form-label review-instruction">补充要求<input class="form-input" id="review-instruction" placeholder="例如：保持罗天冷静克制的说话方式"></label>
+                                <button class="btn btn-primary" id="btn-review-optimize-selection">优化选中内容</button>
+                            </div>
+                            <label class="form-label">修改结果预览<textarea class="form-textarea review-preview" id="review-rewrite-preview" rows="5" placeholder="AI修改结果会先显示在这里，不会直接覆盖正文。"></textarea></label>
+                            <div class="review-apply-actions"><button class="btn btn-primary" id="btn-review-apply-selection" disabled>替换选中内容</button><button class="btn btn-secondary" id="btn-review-undo" disabled>撤销上次替换</button></div>
+                            <section class="review-learning-panel">
+                            <div class="review-panel-title"><div><span class="studio-kicker">REVIEW FEEDBACK LOOP</span><h3>项目专属写作 Skill</h3><p>AI对比原文和你的人工抄写稿，将本章经验与历史 Skill 合并去重，并生成可按类型选择的子剧情提示词。</p></div></div>
+                                <div class="review-learning-grid"><label class="form-label">项目专属写作 Skill（可人工修改）<textarea class="form-textarea" id="review-learned-rules" rows="8" placeholder="完成对比后显示：作者偏好的句式、节奏、对话、心理和描写密度规则……"></textarea></label></div>
+                                <div class="review-learning-actions"><span id="review-learning-status">尚未学习本章人工修改。</span><button class="btn btn-secondary" id="btn-review-apply-learned-rules" type="button">对比并更新项目写作 Skill</button></div>
+                            </section></details>
+                        </main>
+
+                        <aside class="card review-chat-panel" hidden>
+                            <div class="review-panel-title"><div><h3>AI 修改助手</h3><p>选中优化稿中的文字后提问；也可按导入的 Skill 修改。</p></div></div>
+                            <div id="review-chat-log" class="review-chat-log"><p class="page-hint">可询问如何修复审核问题，或要求优化当前选区。</p></div>
+                            <label class="form-label">修改 Skill<select class="form-select" id="review-skill-select"><option value="natural">自然表达 / 去AI味</option><option value="dialogue">人物对白</option><option value="pacing">节奏与删繁</option><option value="continuity">连续性</option><option value="scene">场景描写</option></select></label>
+                            <input id="review-skill-file" type="file" accept=".md,.txt" hidden>
+                            <button class="btn btn-secondary" id="btn-review-import-skill" type="button">导入 Skill</button>
+                            <label class="form-label">告诉 AI 怎么改<textarea class="form-textarea" id="review-chat-input" rows="5" placeholder="例如：修复当前审核问题，保留人物冷静克制的语气；或者先在左侧选中一段文字。"></textarea></label>
+                            <button class="btn btn-primary" id="btn-review-chat-send" type="button">发送给 AI 并生成预览</button>
+                        </aside>
+                    </section>
+                    <section class="card review-results-panel">
+                        <div class="review-panel-title"><div><h3>AI 审核结果</h3><p>点击问题定位原文；“修复此问题”会把修改稿放入预览，确认后才替换。</p></div><span id="review-issue-count">0项</span></div>
+                        <div class="review-notice" id="review-verdict">审核结果仅供投稿前自查，不能保证通过任何平台审核或签约；平台规则可能随时调整。</div>
+                        <div class="review-score-grid" id="review-scores" aria-live="polite">
+                            <div><span>内容合规</span><strong>--</strong></div><div><span>阅读质量</span><strong>--</strong></div>
+                            <div><span>原创风险</span><strong>--</strong></div><div><span>自然表达</span><strong>--</strong></div>
+                        </div>
+                        <div class="review-filter-row"><button class="active" data-review-filter="all">全部</button><button data-review-filter="platform">平台风险</button><button data-review-filter="aigc-style">AI腔</button><button data-review-filter="quality">质量</button><button data-review-filter="continuity">连续性</button><button data-review-filter="originality">原创表达</button></div>
+                        <div id="review-issues" class="review-issues"><p class="page-hint">尚未检查。</p></div>
+                    </section>
+                    <div class="studio-status" id="review-status" aria-live="polite">请选择项目和章节。</div>
+                </div>
+
+                <!-- 提示词管理页面 -->
+                <div class="page" id="page-prompt">
+                    <div class="card">
+                        <h2 class="card-title">
+                            <svg><use href="../assets/icons/menu-icons.svg#icon-prompt"></use></svg>
+                            创建题材与项目
+                        </h2>
+                        <div class="create-project-box">
+                            <input class="form-input" id="project-name-input" placeholder="输入小说名称，例如：洪荒：大反派">
+                            <button class="btn btn-primary" id="btn-create-project">新建项目</button>
+                        </div>
+                        
+                        <div class="grid-2">
+                            <div class="form-group">
+                                <label class="form-label">小说分类</label>
+                                <select class="form-select" id="prompt-category-select">
+                                    <option value="">选择分类...</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">项目名称</label>
+                                <select class="form-select" id="prompt-novel-select">
+                                    <option value="">默认提示词</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid-3">
+                            <div class="form-group"><label class="form-label">计划总章数</label><input class="form-input" id="prompt-total-chapters" type="number" value="1000" min="1"></div>
+                            <div class="form-group"><label class="form-label">单章最少字数</label><input class="form-input" id="prompt-min-words" type="number" value="2500" min="300"></div>
+                            <div class="form-group"><label class="form-label">单章目标字数</label><input class="form-input" id="prompt-max-words" type="number" value="3500" min="500"></div>
+                        </div>
+
+                        <div class="grid-2">
+                            <button class="btn btn-primary" id="btn-load-prompts">📂 加载提示词</button>
+                            <button class="btn btn-secondary" id="btn-save-prompts">💾 保存提示词</button>
+                        </div>
+                        <div class="prompt-save-status saved" id="prompt-save-status">项目专属配置会自动保存，软件更新不会覆盖</div>
+
+                        <div class="form-group" style="margin-top: 25px;">
+                            <label class="form-label">👤 作者角色定义</label>
+                            <textarea class="form-textarea" id="prompt-writer-role" placeholder="定义AI的身份、专业能力、写作风格..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">📜 创作规则</label>
+                            <textarea class="form-textarea" id="prompt-writing-rules" placeholder="定义执行规则、约束条件、输出格式..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">🎭 文风标签（可多选）</label>
+                            <div class="choice-chips" id="prompt-style-tags">
+                                <label><input type="checkbox" value="爽文">爽文</label><label><input type="checkbox" value="幽默">幽默</label><label><input type="checkbox" value="严肃">严肃</label><label><input type="checkbox" value="情感细腻">情感细腻</label><label><input type="checkbox" value="热血">热血</label><label><input type="checkbox" value="暗黑">暗黑</label><label><input type="checkbox" value="快节奏">快节奏</label><label><input type="checkbox" value="群像">群像</label><label><input type="checkbox" value="升级流">升级流</label><label><input type="checkbox" value="无金手指">无金手指</label>
+                            </div>
+                        </div>
+                        <div class="form-group"><label class="form-label">📄 参考文风样本（只学习节奏与表达，不复制情节和句子）</label><textarea class="form-textarea tall-textarea" id="style-ref-textarea" placeholder="粘贴 200～3000 字参考片段……"></textarea></div>
+                        <div class="grid-2"><button class="btn btn-primary" id="btn-analyze-style-ref">AI 分析文风</button><button class="btn btn-secondary" id="btn-clear-style-ref">清除样本</button></div>
+                        <div class="form-group output-block"><label class="form-label">文风分析结果</label><textarea class="form-textarea" id="style-analysis" placeholder="分析结果将保存进项目配置"></textarea></div>
+                    </div>
+                </div>
+
+                <!-- 章节大纲页面 -->
+                <div class="page" id="page-outline">
+                    <!-- 大纲生成卡片 -->
+                    <div class="card" style="margin-bottom: 20px;">
+                        <h2 class="card-title">
+                            <svg><use href="../assets/icons/menu-icons.svg#icon-prompt"></use></svg>
+                            章节大纲生成
+                        </h2>
+
+                        <div class="grid-2">
+                            <div class="form-group">
+                                <label class="form-label">小说名称</label>
+                                <select class="form-select" id="outline-novel-select">
+                                    <option value="">选择小说...</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">生成大纲数量</label>
+                                <input type="number" class="form-input" id="outline-chapter-count" value="1" min="1" max="1">
+                                <p style="color: #666; font-size: 12px; margin-top: 5px;">⚠️ 由于Token限制，一次只能生成一章</p>
+                            </div>
+                        </div>
+
+                        <div class="grid-2">
+                            <div class="form-group">
+                                <label class="form-label">当前已有大纲</label>
+                                <input type="text" class="form-input" id="outline-current-count" value="0" readonly style="background: #f5f5f5;">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">即将生成</label>
+                                <input type="text" class="form-input" id="outline-next-chapter" value="第1章" readonly style="background: #eef6ff; color: #2b6cb0; font-weight: 600;">
+                            </div>
+                        </div>
+
+                        <div id="outline-previous-status" style="margin: -4px 0 16px; padding: 10px 12px; border-radius: 6px; background: #f7fafc; color: #4a5568; font-size: 13px;">
+                            📖 第一章无需读取上一章正文
+                        </div>
+
+                        <div class="outline-auto-panel" style="margin-bottom: 18px; padding: 18px; border: 1px solid rgba(151, 71, 255, .2); border-radius: 14px; background: linear-gradient(135deg, rgba(151, 71, 255, .08), rgba(244, 114, 182, .08));">
+                            <div style="font-weight: 700; color: #5b21b6; margin-bottom: 7px;">✨ 自动续写下一章大纲</div>
+                            <p class="page-hint" style="margin: 0 0 14px;">系统自动读取上一章正文、全部历史大纲、全书故事线、时间线与世界设定，由 AI 自动确定章节名并生成下一章详细大纲。</p>
+                            <div class="outline-action-grid">
+                                <button class="btn btn-primary" id="btn-auto-next-outline">
+                                    <svg style="width: 16px; height: 16px;"><use href="../assets/icons/menu-icons.svg#icon-generate"></use></svg>
+                                    AI 自动续写下一章大纲
+                                </button>
+                                <button class="btn btn-secondary" id="btn-refresh-outline-list-auto">
+                                    <svg style="width: 16px; height: 16px;"><use href="../assets/icons/menu-icons.svg#icon-prompt"></use></svg>
+                                    查看大纲列表
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="outline-guided-workflow" hidden>
+
+                        <div class="form-group">
+                            <label class="form-label">自定义章节名 <span style="color: #e53e3e;">*</span></label>
+                            <input type="text" class="form-input" id="outline-chapter-title" maxlength="60" required placeholder="必须填写，例如：罗天鼎">
+                            <p style="color: #666; font-size: 12px; margin-top: 5px;">🧭 AI 将围绕章节名设计本章事件，并从上一章结尾继续；具体情节和新人物姓名由 AI 生成。</p>
+                        </div>
+
+                        <div class="form-group outline-story-context">
+                            <label class="form-label">全书故事线（写入后系统自动读取）</label>
+                            <div class="story-idea-row">
+                                <textarea class="form-textarea" id="outline-story-idea" rows="3" placeholder="粘贴全书故事线（可选）：主角与核心人物、世界观、全书走向、关键节点……"></textarea>
+                                <button class="btn btn-primary" id="btn-save-story-idea">💾 保存全书故事线</button>
+                            </div>
+                            <div class="story-idea-fields">
+                                <label class="form-label">小说类型<input class="form-input" id="idea-novel-type" placeholder="例：玄幻"></label>
+                                <label class="form-label">核心主题<input class="form-input" id="idea-core-theme" placeholder="例：凡人逆天改命"></label>
+                                <label class="form-label">世界观<input class="form-input" id="idea-worldview" placeholder="例：灵气复苏的现代都市"></label>
+                                <label class="form-label">主角<input class="form-input" id="idea-protagonist" placeholder="例：林凡，山村少年，坚韧隐忍"></label>
+                                <label class="form-label">反派<input class="form-input" id="idea-villain" placeholder="例：墨老怪，阴狠毒辣，觊觎宝物"></label>
+                                <label class="form-label">主线目标<input class="form-input" id="idea-main-goal" placeholder="例：从炼气期一路修炼飞升"></label>
+                                <label class="form-label">最终结局<input class="form-input" id="idea-final-ending" placeholder="例：打破天地桎梏，证道飞升"></label>
+                            </div>
+                            <p class="page-hint">保存后 AI 生成大概剧情/大纲时会自动读取「全书故事创意」。每次生成还会读取前面全部章节大纲、剧情时间线、世界设定和上一章正文，不需要在这里重复粘贴。</p>
+                        </div>
+
+                        <div class="form-group outline-author-draft">
+                            <label class="form-label">第一步：先写一点本章剧情 <span style="color: #e53e3e;">*</span></label>
+                            <textarea class="form-textarea" id="outline-author-draft" rows="6" placeholder="只需写几句核心想法。例如：罗天炼化世界胚胎失败，发现必须先定义世界的第一条规则；最后感应到盘古的心跳。AI会保留这些核心事件并扩写，不会另起剧情。"></textarea>
+                            <p class="page-hint">你写的是本章剧情种子。人物、冲突结果和关键事件以你的内容为最高优先级。</p>
+                        </div>
+
+                        <div class="form-group outline-next-bridge">
+                            <label class="form-label">下一章承接规划（可选，但建议填写）</label>
+                            <div class="outline-next-bridge-grid">
+                                <div>
+                                    <label class="form-label" for="outline-followup-title">下一章章节名</label>
+                                    <input type="text" class="form-input" id="outline-followup-title" maxlength="60" placeholder="例如：混沌寻宝">
+                                </div>
+                                <div>
+                                    <label class="form-label" for="outline-followup-plan">下一章大概内容</label>
+                                    <textarea class="form-textarea" id="outline-followup-plan" rows="4" placeholder="写下一章才会发生的核心事件。AI只在本章结尾留下必要承接，不会提前演完。"></textarea>
+                                </div>
+                            </div>
+                            <p class="page-hint">AI扩写本章时会让章末状态自然通向下一章；下一章的核心事件不会提前发生。生成本章详细大纲后，这两项会自动带入下一章。</p>
+                        </div>
+
+                        <div class="outline-workflow">
+                            <div class="outline-step active" id="outline-step-draft">
+                                <span class="outline-step-number">1</span>
+                                <div><strong>填写剧情想法</strong><small>你先写几句本章要发生的核心事件</small></div>
+                            </div>
+                            <div class="outline-step" id="outline-step-plot">
+                                <span class="outline-step-number">2</span>
+                                <div><strong>AI扩写大概剧情</strong><small>结合你的剧情、上一章和完整故事线扩写</small></div>
+                            </div>
+                            <div class="outline-step" id="outline-step-confirm">
+                                <span class="outline-step-number">3</span>
+                                <div><strong>修改并确认</strong><small>你可以调整事件、人物、推进过程和本章收束</small></div>
+                            </div>
+                            <div class="outline-step" id="outline-step-detail">
+                                <span class="outline-step-number">4</span>
+                                <div><strong>生成详细大纲</strong><small>AI只扩展确认后的剧情，不再改变故事方向</small></div>
+                            </div>
+                        </div>
+
+                        <div class="form-group outline-plot-editor">
+                            <label class="form-label">第二、三步：AI扩写结果（可以继续修改）</label>
+                            <textarea class="form-textarea" id="outline-plot-summary" rows="12" placeholder="先在上面写一点剧情，再点击“AI扩写大概剧情”。扩写后可以继续修改，满意后点击“确认当前剧情”。"></textarea>
+                            <p id="outline-plot-status" class="outline-plot-status">请先填写本章剧情想法。</p>
+                        </div>
+
+                        <div class="outline-action-grid">
+                            <button class="btn btn-primary" id="btn-generate-plot-preview">
+                                <svg style="width: 16px; height: 16px;"><use href="../assets/icons/menu-icons.svg#icon-generate"></use></svg>
+                                ② AI扩写大概剧情
+                            </button>
+                            <button class="btn btn-secondary" id="btn-confirm-plot" disabled>
+                                ③ 确认当前剧情
+                            </button>
+                            <button class="btn btn-primary" id="btn-generate-outline" disabled>
+                                <svg style="width: 16px; height: 16px;"><use href="../assets/icons/menu-icons.svg#icon-generate"></use></svg>
+                                ④ 生成详细大纲
+                            </button>
+                            <button class="btn btn-secondary" id="btn-refresh-outline-list">
+                                <svg style="width: 16px; height: 16px;"><use href="../assets/icons/menu-icons.svg#icon-settings"></use></svg>
+                                查看大纲列表
+                            </button>
+                        </div>
+                        </div>
+
+                        <div id="outline-progress-container" style="display: none; margin-top: 15px;">
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="outline-progress-bar"></div>
+                            </div>
+                            <div class="progress-text" id="outline-progress-text">准备中...</div>
+                        </div>
+
+                        <!-- 大纲列表显示区域 -->
+                        <div id="outline-list-container" style="display: none; margin-top: 20px;">
+                            <div style="display: flex; gap: 20px;">
+                                <!-- 左侧：大纲文件列表 -->
+                                <div style="flex: 0 0 200px; background: #f7fafc; border-radius: 8px; padding: 15px; max-height: 400px; overflow-y: auto;">
+                                    <h4 style="font-size: 14px; font-weight: 600; color: #2d3748; margin-bottom: 10px;">大纲文件列表</h4>
+                                    <div id="outline-files-list"></div>
+                                </div>
+                                <!-- 右侧：大纲内容显示 -->
+                                <div style="flex: 1; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 20px; max-height: 400px; overflow-y: auto;">
+                                    <h4 style="font-size: 14px; font-weight: 600; color: #2d3748; margin-bottom: 10px;" id="outline-content-title">选择一个大纲文件查看内容</h4>
+                                    <div id="outline-content-display" style="white-space: pre-wrap; line-height: 1.8; color: #4a5568;"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="page" id="page-generate">
+                    <!-- 小说生成卡片 -->
+                    <div class="card">
+                        <h2 class="card-title">
+                            <svg><use href="../assets/icons/menu-icons.svg#icon-generate"></use></svg>
+                            小说生成
+                        </h2>
+
+                        <div class="grid-2">
+                            <div class="form-group">
+                                <label class="form-label">小说名称</label>
+                                <select class="form-select" id="gen-novel-select">
+                                    <option value="">选择小说...</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">生成章节数</label>
+                                <input type="number" class="form-input" id="gen-chapter-count" value="1" min="1" max="1">
+                                <p style="color: #666; font-size: 12px; margin-top: 5px;">⚠️ 由于Token限制，一次只能生成一章</p>
+                            </div>
+                        </div>
+
+                        <div class="grid-3">
+                            <div class="form-group">
+                                <label class="form-label">
+                                    <input type="checkbox" id="gen-use-state" checked> 使用角色状态
+                                </label>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">
+                                    <input type="checkbox" id="gen-use-world" checked> 使用世界设定
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="grid-3">
+                            <div class="form-group"><label class="form-label">目标字数</label><input type="number" class="form-input" id="gen-target-words" value="3000" min="500" max="20000"></div>
+                            <div class="form-group"><label class="form-label"><input type="checkbox" id="gen-smart-summary" checked> 智能压缩前文</label></div>
+                            <div class="form-group"><label class="form-label"><input type="checkbox" id="gen-check-consistency" checked> 生成后检查一致性</label></div>
+                        </div>
+                        <div class="form-group"><label class="form-label"><input type="checkbox" id="gen-auto-timeline" checked> 生成后自动提取时间线事件</label></div>
+
+                        <div class="form-group" style="margin-top: 16px; padding: 14px; background: #f7fafc; border-radius: 8px; border: 2px solid #e2e8f0;">
+                            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                                <label class="form-label" style="font-weight:600;margin:0;">🧩 本章元素（从元素卡片库多选，融合进本章）</label>
+                                <span id="gen-elements-count" style="font-size:13px;color:#666;">未选择</span>
+                            </div>
+                            <div style="display:flex;gap:8px;margin-bottom:8px;">
+                                <select class="form-select" id="gen-elements-type" style="max-width:180px;"><option value="">全部类型</option></select>
+                                <button class="btn btn-secondary btn-sm" id="btn-gen-elements-refresh">↻ 刷新卡片</button>
+                                <button class="btn btn-secondary btn-sm" id="btn-gen-elements-clear">清空选择</button>
+                            </div>
+                            <div id="gen-elements-picker" style="max-height:260px;overflow:auto;border:1px solid var(--theme-border);border-radius:8px;padding:8px;background:#fff;"><p class="page-hint" style="margin:0;">先在「素材解析平台」选章节解析，元素卡片会自动生成。这里可多选：人物、剧情、爽点、钩子、伏笔等。</p></div>
+                        </div>
+
+                        <div class="grid-2">
+                            <div class="form-group">
+                                <label class="form-label">
+                                    <input type="checkbox" id="gen-use-previous" checked> 读取前面章节
+                                </label>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">读取章节数量</label>
+                                <input type="number" class="form-input" id="gen-previous-count" value="1" min="1" max="5">
+                            </div>
+                        </div>
+
+                        <div class="form-group" style="margin-top: 20px; padding: 15px; background: #f7fafc; border-radius: 8px; border: 2px solid #e2e8f0;">
+                            <label class="form-label" style="margin-bottom: 10px; font-weight: 600;">🤖 状态更新模式</label>
+                            <div style="display: flex; flex-direction: column; gap: 10px;">
+                                <label style="display: flex; align-items: center; cursor: pointer; padding: 8px; border-radius: 6px; transition: background 0.2s;" onmouseover="this.style.background='#edf2f7'" onmouseout="this.style.background='transparent'">
+                                    <input type="radio" name="state-update-mode" value="auto" style="margin-right: 10px;">
+                                    <div>
+                                        <strong>全自动</strong> - 生成章节后自动更新状态，无需确认
+                                    </div>
+                                </label>
+                                <label style="display: flex; align-items: center; cursor: pointer; padding: 8px; border-radius: 6px; transition: background 0.2s;" onmouseover="this.style.background='#edf2f7'" onmouseout="this.style.background='transparent'">
+                                    <input type="radio" name="state-update-mode" value="semi-auto" checked style="margin-right: 10px;">
+                                    <div>
+                                        <strong>半自动</strong> - 生成章节后弹窗确认，可编辑后保存（推荐）
+                                    </div>
+                                </label>
+                                <label style="display: flex; align-items: center; cursor: pointer; padding: 8px; border-radius: 6px; transition: background 0.2s;" onmouseover="this.style.background='#edf2f7'" onmouseout="this.style.background='transparent'">
+                                    <input type="radio" name="state-update-mode" value="manual" style="margin-right: 10px;">
+                                    <div>
+                                        <strong>手动</strong> - 不自动更新，需手动在设定管理中更新
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <button class="btn btn-primary" id="btn-detect-progress">📊 检测进度</button>
+                            <span id="progress-info" style="margin-left: 15px; color: #666;"></span>
+                        </div>
+
+                        <div class="progress-container" style="display: none;" id="gen-progress-container">
+                            <div class="progress-bar" id="gen-progress-bar"></div>
+                        </div>
+                        <div id="gen-progress-text" style="text-align: center; margin: 10px 0; font-weight: 600;"></div>
+
+                        <div class="grid-2">
+                            <button class="btn btn-primary" id="btn-start-generate">🚀 开始生成</button>
+                            <button class="btn btn-danger" id="btn-stop-generate" disabled>⏹️ 停止生成</button>
+                        </div>
+
+                        <div class="log-container" id="gen-log" style="margin-top: 20px;"></div>
+                    </div>
+                </div>
+
+                <!-- 设定管理页面 -->
+                <div class="page" id="page-settings">
+                    <div class="card">
+                        <h2 class="card-title">
+                            <svg><use href="../assets/icons/menu-icons.svg#icon-settings"></use></svg>
+                            小说设定
+                        </h2>
+                        <div class="settings-current-banner">📋 当前编辑：<span id="settings-current-project">默认设定模板</span></div>
+
+                        <section class="novel-setting-template settings-template-home" aria-labelledby="novel-setting-template-title" hidden>
+                            <div class="novel-setting-template-head"><div><span>NOVEL CREATION SETUP</span><h3 id="novel-setting-template-title">小说类型、主题与写作角色</h3><p>选择类型后，自动套用写作模板并同步人物角色与世界观；所有内容仍可手动修改。</p></div><span id="settings-template-status" aria-live="polite">请选择小说项目</span></div>
+                            <div class="novel-setting-template-grid">
+                                <label class="form-label">小说类型<select class="form-select" id="settings-category-select"></select></label>
+                                <label class="form-label settings-synced-theme">创意孵化同步的小说主题<textarea class="form-textarea" id="settings-theme" rows="3" readonly placeholder="请先到“创意孵化”保存创意并生成小说主题。"></textarea><small>主题只从创意孵化同步；需要修改时请返回创意孵化重新生成或修改“小说主题”。</small></label>
+                                <label class="form-label novel-setting-role">小说写作角色设定<textarea class="form-textarea" id="settings-writer-role" rows="4" placeholder="选择类型后自动载入对应写作角色，也可手动修改。"></textarea></label>
+                            </div>
+                            <div class="novel-setting-rules"><label class="form-label" for="settings-writing-rules">该类型的写作规则</label><textarea class="form-textarea" id="settings-writing-rules" rows="7"></textarea></div>
+                            <div class="novel-setting-template-actions"><span>主题来自创意孵化；类型、写作角色和规则会供大纲、正文及审核共同使用。</span><button class="btn btn-primary" id="btn-settings-apply-template" type="button">应用类型规则并同步人物与世界观</button></div>
+                        </section>
+
+                        <section class="ip-workspace-grid settings-ip-workspace" aria-label="小说设定资产">
+                            <aside class="card ip-stage-panel">
+                                <div class="ip-section-head"><div><small>小说设定流水线</small><h2>人物、世界与剧情设定</h2></div><span id="ip-stage-progress">0 / 10</span></div>
+                                <div class="ip-stage-list">
+                                    <button data-ip-stage="core-theme"><b>01</b><span><strong>小说主题</strong><small>由创意孵化同步，不在上方手写</small></span><i>未生成</i></button>
+                                    <button data-ip-stage="world"><b>02</b><span><strong>世界观</strong><small>规则、地点、文化与边界</small></span><i>未生成</i></button>
+                                    <button data-ip-stage="protagonists"><b>03</b><span><strong>主角团</strong><small>主角与核心伙伴设定</small></span><i>未生成</i></button>
+                                    <button data-ip-stage="villains"><b>04</b><span><strong>反派</strong><small>反派目标与行动逻辑</small></span><i>未生成</i></button>
+                                    <button data-ip-stage="storyline"><b>05</b><span><strong>故事线</strong><small>主线、支线与冲突推进</small></span><i>未生成</i></button>
+                                    <button data-ip-stage="hooks"><b>06</b><span><strong>钩子</strong><small>开篇钩子与章节悬念</small></span><i>未生成</i></button>
+                                    <button data-ip-stage="foreshadowing"><b>07</b><span><strong>伏笔</strong><small>伏笔埋设与回收计划</small></span><i>未生成</i></button>
+                                    <button data-ip-stage="satisfaction"><b>08</b><span><strong>爽点</strong><small>爽点分布与情绪节奏</small></span><i>未生成</i></button>
+                                    <button data-ip-stage="relationships"><b>09</b><span><strong>人物关系</strong><small>关系清单与Mermaid关系图</small></span><i>未生成</i></button>
+                                    <button data-ip-stage="outline"><b>10</b><span><strong>剧情大纲</strong><small>指定章节数生成大纲</small></span><i>未生成</i></button>
+                                </div>
+                            </aside>
+                            <main class="card ip-output-panel">
+                                <div class="ip-section-head"><div><small id="ip-current-agent">选择左侧设定</small><h2 id="ip-output-title">设定成果编辑器</h2></div><span id="ip-save-state">尚未选择资产</span></div>
+                                <textarea class="form-textarea ip-output-editor" id="ip-stage-output" maxlength="150" placeholder="生成结果会显示在这里。每项最多150字，可修改后保存。"></textarea>
+                                <div class="page-hint" id="ip-output-count">0 / 150 字</div>
+                                <div class="ip-outline-count-row"><span class="form-label">剧情大纲章节数</span><input class="form-input" id="ip-outline-chapters" type="number" value="100" min="10" max="1000"><span class="page-hint">生成剧情大纲时使用</span></div>
+                                <div class="ip-output-actions"><button class="btn btn-primary" id="btn-ip-start-stage">开始孵化当前设定</button><button class="btn btn-secondary" id="btn-ip-stop-stage" disabled>停止当前孵化</button><button class="btn btn-secondary" id="btn-ip-save-stage">保存人工修改</button><button class="btn btn-secondary" id="btn-ip-open-folder">打开设定目录</button></div>
+                            </main>
+                        </section>
+                        <div class="ip-run-log settings-generation-log" id="ip-run-log">请选择左侧设定，再单独开始孵化；不同设定不会连续生成。</div>
+
+                        <div class="settings-toolbar">
+                            <div class="settings-project-field">
+                                <label class="form-label">小说名称</label>
+                                <select class="form-select" id="settings-novel-select"><option value="">默认设定</option></select>
+                            </div>
+                            <div class="settings-chapter-field">
+                                <label class="form-label">章节号</label>
+                                <input type="number" class="form-input" id="suggest-chapter-index" value="1" min="1">
+                            </div>
+                            <button class="btn btn-secondary" id="btn-load-settings">刷新</button>
+                            <button class="btn btn-secondary" id="btn-generate-suggestion">AI 建议</button>
+                            <button class="btn btn-secondary" type="button" data-open-page="bible" data-owner-page="settings">人物、关系与伏笔档案</button>
+                            <button class="btn btn-danger" id="btn-delete-project">删除</button>
+                        </div>
+
+                        <section class="settings-seed-handoff" aria-labelledby="settings-seed-handoff-title">
+                            <div><span>CHAPTER SEED HANDOFF</span><h3 id="settings-seed-handoff-title">从小说设定整理本章剧情种子</h3><p>AI读取主题、世界观、人物、时间、地点、人物关系、故事线与上一章进度，整理成进入章节创作台的剧情种子。</p></div>
+                            <label class="form-label">本章剧情种子（可修改）<textarea class="form-textarea" id="settings-chapter-seed" rows="7" placeholder="点击“AI整理剧情种子”，或在这里手动填写本章要发生的剧情。"></textarea></label>
+                            <div class="settings-seed-actions"><button class="btn btn-secondary" id="btn-settings-generate-seed" type="button">AI整理剧情种子</button><button class="btn btn-primary" id="btn-settings-send-seed" type="button">同步到章节创作台</button></div>
+                        </section>
+
+                        <section class="settings-evolution-panel" aria-labelledby="settings-evolution-title">
+                            <div class="settings-evolution-head"><div><span>EVOLVING STORY BIBLE</span><h3 id="settings-evolution-title">随写作自动进化的小说档案</h3><p>每章完成后，从最终正文增量更新新人物、地点、场景、关系、物品、势力、服饰、能力、情绪、时间线与故事进度；不覆盖没有变化的旧事实。</p></div><button class="btn btn-primary" id="btn-settings-open-evolution" type="button">打开动态总账</button></div>
+                            <div class="settings-evolution-stats"><article><strong id="settings-evolution-characters">0</strong><span>人物</span></article><article><strong id="settings-evolution-locations">0</strong><span>地点</span></article><article><strong id="settings-evolution-relations">0</strong><span>关系</span></article><article><strong id="settings-evolution-items">0</strong><span>物品</span></article><article><strong id="settings-evolution-factions">0</strong><span>势力</span></article><article><strong id="settings-evolution-scenes">0</strong><span>场景事件</span></article></div>
+                            <div class="settings-evolution-latest"><strong>最新故事进度</strong><p id="settings-evolution-progress">选择项目后显示写作进化记录。</p></div>
+                        </section>
+
+                        <section class="settings-next-workflow" aria-label="小说设定完成后的创作步骤">
+                            <div class="settings-next-workflow-head"><span>NEXT STEP</span><h3>小说设定完成后</h3><p>完成并确认人物、世界与剧情设定，再进入章节创作；这里仅作为流程入口，不再放在创意孵化页。</p></div>
+                            <div class="ip-creation-links">
+                                <button class="quick-nav" data-target="chapter-studio"><strong>选择本章元素</strong><span>用卡片决定当前章节必须出现的内容</span></button>
+                                <button class="quick-nav" data-target="chapter-studio"><strong>生成章节大纲</strong><span>融合子剧情并确认本章剧情</span></button>
+                                <button class="quick-nav" data-target="chapter-studio"><strong>小说正文生成</strong><span>严格根据确认大纲生成和修改正文</span></button>
+                                <button class="quick-nav" data-target="chapter-studio"><strong>AI续写</strong><span>读取前文与动态设定继续创作</span></button>
+                                <button class="quick-nav" data-target="storyboard"><strong>漫画分镜</strong><span>把已完成章节转为分镜设计</span></button>
+                            </div>
+                        </section>
+
+                        <div class="info-box" style="background: #e3f2fd; padding: 12px; border-radius: 8px; margin-bottom: 15px;">
+                            <p style="margin: 0; color: #1976d2; font-size: 14px;">
+                                📌 当前分类：<span id="current-category-display">未选择</span>
+                            </p>
+                        </div>
+
+                        <div class="settings-tabs" role="tablist">
+                            <button class="settings-tab active" data-settings-tab="character">角色状态</button>
+                            <button class="settings-tab" data-settings-tab="world">世界设定</button>
+                            <button class="settings-tab" data-settings-tab="forbidden">禁区配置</button>
+                            <button class="settings-tab" data-settings-tab="timeline">时间线</button>
+                        </div>
+
+                        <div class="settings-tab-panel active" id="settings-panel-character">
+                            <div class="visual-editor-toolbar"><strong>👤 角色状态</strong><button class="btn btn-primary btn-sm" id="btn-add-character-field">新增字段</button><span>可视化编辑器支持直接修改字段值</span></div>
+                            <div class="visual-json-editor" id="visual-character-editor"></div>
+                            <textarea class="form-textarea raw-json-source" id="settings-character" placeholder="角色状态JSON..."></textarea>
+                            <button class="btn btn-primary" id="btn-save-character">保存角色状态</button>
+                        </div>
+
+                        <div class="settings-tab-panel" id="settings-panel-world">
+                            <div class="visual-editor-toolbar"><strong>🌍 世界设定</strong><button class="btn btn-primary btn-sm" id="btn-add-world-field">新增字段</button><span>境界、势力、地理与世界规则</span></div>
+                            <div class="visual-json-editor" id="visual-world-editor"></div>
+                            <textarea class="form-textarea raw-json-source" id="settings-world" placeholder="世界设定JSON..."></textarea>
+                            <button class="btn btn-primary" id="btn-save-world">保存世界设定</button>
+                        </div>
+
+                        <div class="settings-tab-panel" id="settings-panel-forbidden">
+                            <div class="visual-editor-toolbar"><strong>⛔ 禁区配置</strong><span>正文生成时作为不可违反的硬性规则注入</span></div>
+                            <div class="inline-add-row"><input class="form-input" id="forbidden-new-rule" placeholder="输入禁区内容，按回车或点击添加"><button class="btn btn-primary" id="btn-add-forbidden-rule">添加</button></div>
+                            <div class="rule-list" id="forbidden-rule-list"></div>
+                            <textarea class="form-textarea tall-textarea raw-setting-source" id="settings-forbidden" placeholder="每行一条禁区"></textarea>
+                            <button class="btn btn-primary" id="btn-save-forbidden">保存禁区配置</button>
+                        </div>
+
+                        <div class="settings-tab-panel" id="settings-panel-timeline">
+                            <div class="visual-editor-toolbar"><strong>🕒 时间线</strong><span>生成章节后可自动提取，也可手动添加事件</span></div>
+                            <div class="inline-add-row"><input class="form-input" id="timeline-new-event" placeholder="例如：第2章：罗天逃离规则之眼"><button class="btn btn-primary" id="btn-add-timeline-event">添加事件</button></div>
+                            <div class="timeline-list" id="timeline-event-list"></div>
+                            <textarea class="form-textarea tall-textarea raw-setting-source" id="settings-timeline" placeholder="每行一条时间事件"></textarea>
+                            <button class="btn btn-primary" id="btn-save-timeline">保存时间线</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="page flow-page" id="page-rewrite">
+                    <header class="flow-page-header">
+                        <div class="flow-brand-copy">
+                            <span class="flow-icon-box"><svg><use href="../assets/icons/menu-icons.svg#icon-rewrite"></use></svg></span>
+                            <div><h2>小说流程解析台</h2><p>导入文件 → 解析章节结构 → 生成提示词 → 用剧情种子原创扩写</p></div>
+                        </div>
+
+                        <div class="flow-header-actions">
+                            <button class="btn btn-secondary" id="btn-flow-save">保存流程</button>
+                            <button class="btn btn-secondary" id="btn-flow-export">导出流程</button>
+                        </div>
+                    </header>
+
+                    <div class="flow-workspace">
+                        <section class="flow-source-pane">
+                            <div class="flow-pane-heading">
+                                <div><span class="flow-section-icon"><svg><use href="../assets/icons/menu-icons.svg#icon-library"></use></svg></span><strong>导入的小说</strong><small>用于分析参考</small></div>
+                                <button class="btn btn-secondary flow-import-button" id="btn-rewrite-book-pick" type="button">导入小说</button>
+                                <input id="rewrite-book-file" type="file" multiple accept=".txt,.docx,.epub,text/plain" hidden>
+                            </div>
+                            <div class="flow-book-card">
+                                <div class="flow-book-main">
+                                    <span class="flow-file-icon"><svg><use href="../assets/icons/menu-icons.svg#icon-outline"></use></svg></span>
+                                    <div><select class="flow-book-select" id="rewrite-book-select"><option value="">选择已导入小说…</option></select><p id="flow-book-meta">请选择或导入 TXT / DOCX / EPUB 小说</p></div>
+                                </div>
+                                <span class="flow-success" id="flow-import-state">等待选择</span>
+                            </div>
+                            <div class="library-import-progress" id="lib-import-progress-wrap" hidden><div><strong id="lib-import-progress-label">准备导入…</strong><span id="lib-import-progress-percent">0%</span></div><progress id="lib-import-progress" max="100" value="0"></progress></div>
+                            <div id="lib-progress" class="flow-inline-status" aria-live="polite"></div>
+
+                            <div class="flow-analysis-grid" id="flow-analysis-grid">
+                                <aside class="flow-chapter-browser">
+                                    <h3>章节选择</h3>
+                                    <label class="flow-search"><svg><use href="../assets/icons/menu-icons.svg#icon-compare"></use></svg><input id="flow-chapter-search" placeholder="搜索章节名称"></label>
+                                    <select id="rewrite-book-chapter" class="flow-compat-select" aria-hidden="true"><option value="">选择章节…</option></select>
+                                    <div id="flow-chapter-list" class="flow-chapter-list"><p class="flow-empty">选择小说后显示章节</p></div>
+                                </aside>
+
+                                <section class="flow-source-reader" aria-label="所选章节正文">
+                                    <div class="flow-reader-heading">
+                                        <div><strong id="flow-source-title">章节正文</strong><small id="flow-source-meta">选择章节后显示原文</small></div>
+                                        <span class="flow-reader-legend"><i></i>颜色对应右侧流程</span>
+                                    </div>
+                                    <div id="flow-source-content" class="flow-source-content"><div class="flow-reader-empty">请选择左侧章节查看正文</div></div>
+                                </section>
+
+                                <div class="flow-resize-handle" data-flow-resize="source" role="separator" aria-label="拖动调整原文区宽度" aria-orientation="vertical" tabindex="0"><span></span></div>
+
+                                <main class="flow-analysis-pane">
+                                    <div class="flow-analysis-title">
+                                        <div><span class="flow-section-icon"><svg><use href="../assets/icons/menu-icons.svg#icon-plotbank"></use></svg></span><strong>章节结构解析</strong><small>按叙事功能拆解</small></div>
+                                        <div class="flow-analysis-actions"><select class="form-select" id="flow-analysis-mode" aria-label="素材分析模式"><option value="auto">智能判断</option><option value="long">长篇连载</option><option value="short">短篇故事</option></select><button class="btn btn-primary btn-sm" id="btn-flow-analyze">开始分析</button></div>
+                                    </div>
+                                    <div id="flow-analysis-status" class="flow-analysis-status">请选择左侧章节，AI 将把原文拆成可复用的写作步骤。</div>
+                                    <div id="flow-analysis-steps" class="flow-step-list"><div class="flow-empty-state"><svg><use href="../assets/icons/menu-icons.svg#icon-plotbank"></use></svg><strong>尚未生成流程</strong><span>选择一个章节并点击“分析所选章节”</span></div></div>
+                                    <div class="flow-conclusion" id="flow-conclusion"><span class="flow-bulb">i</span><p><strong>分析结论：</strong><span>完成分析后，这里会总结章节的结构、节奏与可借鉴之处。</span></p></div>
+                                </main>
+
+                                <div class="flow-resize-handle" data-flow-resize="analysis" role="separator" aria-label="拖动调整流程与提示词区域宽度" aria-orientation="vertical" tabindex="0"><span></span></div>
+
+                                <aside class="flow-prompt-pane" aria-label="素材写作提示词">
+                                    <div class="flow-prompt-title">
+                                        <div><span class="flow-section-icon"><svg><use href="../assets/icons/menu-icons.svg#icon-prompt"></use></svg></span><strong>写作提示词</strong><small>自动同步到章节创作台</small></div>
+                                        <span class="flow-prompt-count" id="flow-prompt-count">0条</span>
+                                    </div>
+                                    <div class="flow-prompt-guide">每个拆解步骤都会生成一条包含角色、背景、任务、限制、输出格式和工作流程的提示词。你可以修改或让 AI 再优化。</div>
+                                    <div id="flow-prompt-list" class="flow-prompt-list"><div class="flow-empty-state"><strong>尚未生成提示词</strong><span>完成章节分析后自动生成</span></div></div>
+                                </aside>
+                                <svg id="flow-link-layer" class="flow-link-layer" aria-hidden="true"></svg>
+                            </div>
+                        </section>
+
+                    </div>
+
+                    <div class="flow-compat-controls" aria-hidden="true">
+                        <select id="lib-parse-range"><option value="full">整本小说</option><option value="partial">指定章节</option></select>
+                        <div id="lib-parse-options"><input id="lib-chapter-range"></div>
+                        <input id="lib-max-per-chapter" value="4000"><input id="lib-max-total" value="30000">
+                        <button id="btn-lib-pause"></button><button id="btn-lib-resume"></button><div id="lib-book-list"></div>
+                        <div id="material-timeline-count"></div><div id="material-timeline"></div>
+                        <textarea id="rewrite-source"></textarea><textarea id="rewrite-requirements"></textarea><button id="btn-rewrite"></button>
+                        <select class="project-select" id="rewrite-project"></select><input id="rewrite-length" value="2000">
+                        <textarea id="rewrite-output"></textarea><button id="btn-save-rewrite"></button>
+                    </div>
+                </div>
+
+                <div class="page" id="page-plotbank">
+                    <div class="card">
+                        <h2 class="card-title">🗂 元素卡片库</h2>
+                        <p class="page-hint">这里集中展示每本素材书解析出的剧情与创作元素（剧情/世界观/核心主题/感情戏/重要事件/时间地点人物/钩子/高潮/爽点/冲突/伏笔）。勾选不同书的元素，融合成一部新故事。</p>
+                        <section class="plotbank-prompt-library" aria-labelledby="plotbank-prompt-title">
+                            <div class="plotbank-prompt-head"><div><span>PLOT PROMPT TYPES</span><h3 id="plotbank-prompt-title">剧情提示词类型</h3><p>素材拆解生成的提示词会自动归类，可在章节创作台为每条子剧情单独选择。</p></div><span id="plotbank-prompt-count">0 条</span></div>
+                            <div class="plotbank-prompt-type-list" id="plotbank-prompt-type-list"><p class="page-hint">完成素材拆解后，提示词类型会自动出现在这里。</p></div>
+                        </section>
+                        <div class="grid-2">
+                            <div class="form-group"><label class="form-label">融合要求（可选）</label><input class="form-input" id="plotbank-requirement" placeholder="如：融合A书世界观+B书爽点节奏，重新设计人物与因果"></div>
+                            <div class="form-group" style="align-self:flex-end;"><button class="btn btn-primary" id="btn-plotbank-merge">🧬 融合选中元素为新故事</button></div>
+                        </div>
+                        <div id="plotbank-progress" class="page-hint"></div>
+                        <div id="plotbank-list" class="plotbank-list" style="margin-top:12px;"><p class="page-hint">先到「素材解析平台」选择章节解析，元素会自动出现在这里。勾选后点「融合选中元素为新故事」。</p></div>
+                        <div class="form-group" style="margin-top:12px;"><label class="form-label">融合后的新故事</label><textarea class="form-textarea tall-textarea" id="plotbank-output" placeholder="融合结果将显示在这里，可编辑。"></textarea></div>
+                        <div class="grid-2"><button class="btn btn-secondary" id="btn-plotbank-save">📁 保存为新书项目</button><button class="btn btn-secondary" id="btn-plotbank-refresh">↻ 刷新</button></div>
+                    </div>
+                </div>
+
+                <div class="page" id="page-fusion">
+                    <div class="card">
+                        <h2 class="card-title">🧬 融合创作</h2>
+                        <p class="page-hint">从多本素材中选择想参考的元素，AI 先生成 3-5 个完全不同的新小说方向，你选定方向后才继续生成。融合必须重新设计人物、动机、因果与结局，禁止简单拼接或换名。</p>
+                        <div class="grid-2">
+                            <div class="form-group"><label class="form-label">融合模式</label><select class="form-select" id="fusion-mode"><option value="full">全面原创重构</option><option value="world">世界观融合</option><option value="relation">人物关系融合</option><option value="plot">剧情结构融合</option><option value="theme">主题融合</option><option value="satisfaction">爽点融合</option><option value="suspense">悬念与反转融合</option><option value="romance">感情线融合</option><option value="pattern">仅提取创作规律</option></select></div>
+                            <div class="form-group"><label class="form-label">选择素材书</label><div id="fusion-book-checks" class="fusion-books">暂无已导入小说</div></div>
+                        </div>
+                        <div class="grid-3">
+                            <div class="form-group"><label class="form-label">目标题材</label><input class="form-input" id="fusion-genre" placeholder="如：玄幻/都市/科幻"></div>
+                            <div class="form-group"><label class="form-label">目标字数</label><input class="form-input" id="fusion-words" type="number" value="1000000"></div>
+                            <div class="form-group"><label class="form-label">预计章节数</label><input class="form-input" id="fusion-chapters" type="number" value="300"></div>
+                        </div>
+                        <div class="grid-3">
+                            <div class="form-group"><label class="form-label">目标读者</label><input class="form-input" id="fusion-readers" placeholder="如：男频/女频/全年龄"></div>
+                            <div class="form-group"><label class="form-label">故事基调</label><input class="form-input" id="fusion-tone" placeholder="如：热血/轻松/沉重"></div>
+                            <div class="form-group"><label class="form-label">核心主题</label><input class="form-input" id="fusion-theme" placeholder="如：守护/成长/复仇"></div>
+                        </div>
+                        <div class="form-group"><label class="form-label">融合要求（可选）</label><textarea class="form-textarea" id="fusion-requirements" rows="2" placeholder="希望保留的元素、必须舍弃的元素、原创改造强度（低/中/高）……"></textarea></div>
+                        <button class="btn btn-primary" id="btn-fusion-directions">🎯 生成 3-5 个新小说方向</button>
+                        <div id="fusion-directions" style="margin-top:12px;"><p class="page-hint">生成方向后选择其一，再进入新书大纲生成。</p></div>
+                        <div class="form-group" style="margin-top:12px;"><label class="form-label">选定方向后生成的新书大纲</label><textarea class="form-textarea tall-textarea" id="fusion-output"></textarea></div>
+                        <div class="grid-2"><button class="btn btn-primary" id="btn-fusion-build">📖 基于选定方向生成新书大纲</button><button class="btn btn-secondary" id="btn-fusion-save">📁 保存为新书项目</button></div>
+                    </div>
+                </div>
+
+                <div class="page" id="page-merge">
+                    <div class="card">
+                        <h2 class="card-title">🔗 剧情融合</h2>
+                        <p class="page-hint">输入多个剧情片段（每行或每段一个），AI 把它们串成一个连贯、有因果的完整剧情。</p>
+                        <div class="form-group"><label class="form-label">多个剧情片段（一行/一段一个）</label><textarea class="form-textarea tall-textarea" id="merge-input" rows="8" placeholder="剧情1：主角在集市发现一枚会说话的铜钱&#10;剧情2：铜钱指引主角找到一座废弃古宅&#10;剧情3：古宅地下藏着被封印的城隍……"></textarea></div>
+                        <div class="grid-2">
+                            <div class="form-group"><label class="form-label">融合要求（可选）</label><input class="form-input" id="merge-requirement" placeholder="如：按时间顺序串联，补充因果与转折"></div>
+                            <div class="form-group" style="align-self:flex-end;"><button class="btn btn-primary" id="btn-merge-run">🔗 串成完整剧情</button></div>
+                        </div>
+                        <div class="form-group" style="margin-top:12px;"><label class="form-label">融合后的完整剧情</label><textarea class="form-textarea tall-textarea" id="merge-output" placeholder="融合结果将显示在这里。"></textarea></div>
+                        <button class="btn btn-secondary" id="btn-merge-save">💾 保存为剧情草稿</button>
+                    </div>
+                </div>
+
+                <div class="page" id="page-split">
+                    <div class="card">
+                        <h2 class="card-title">✂ 剧情拆分</h2>
+                        <p class="page-hint">输入一段剧情，AI 自动拆分为时间、地点、人物、事件四要素，并给出前后因果与情绪价值。</p>
+                        <div class="form-group"><label class="form-label">剧情文本</label><textarea class="form-textarea tall-textarea" id="split-input" rows="8" placeholder="粘贴需要拆分的剧情段落……"></textarea></div>
+                        <div class="grid-2"><button class="btn btn-primary" id="btn-split-run">✂ 拆分剧情要素</button><button class="btn btn-secondary" id="btn-split-save">💾 保存拆分结果</button></div>
+                        <div id="split-output" class="split-output" style="margin-top:12px;"><p class="page-hint">拆分结果将显示在这里。</p></div>
+                    </div>
+                </div>
+
+                <div class="page" id="page-originality">
+                    <div class="card">
+                        <h2 class="card-title">🛡 原创度与相似度检测</h2>
+                        <p class="page-hint">将新生成的故事与素材书对比，检测人物组合、设定、事件顺序、桥段、冲突、结局等维度的相似度与风险等级，并提供修改建议。</p>
+                        <div class="grid-2">
+                            <div class="form-group"><label class="form-label">选择对比的素材书</label><div id="originality-book-checks" class="fusion-books">暂无已导入小说</div></div>
+                            <div class="form-group"><label class="form-label">原创改造强度</label><select class="form-select" id="originality-intensity"><option value="低">低</option><option value="中" selected>中</option><option value="高">高</option></select></div>
+                        </div>
+                        <div class="form-group"><label class="form-label">新故事文本</label><textarea class="form-textarea tall-textarea" id="originality-story" placeholder="粘贴新生成的小说正文或大纲……"></textarea></div>
+                        <div class="grid-2"><button class="btn btn-primary" id="btn-originality-local">📊 本地初检</button><button class="btn btn-primary" id="btn-originality-ai">🧠 AI 深度检测</button></div>
+                        <div id="originality-output" style="margin-top:12px;"><p class="page-hint">检测结果将显示在此处。</p></div>
+                    </div>
+                </div>
+
+                <div class="page" id="page-bible">
+                    <div class="card">
+                        <h2 class="card-title">📖 故事圣经</h2>
+                        <p class="page-hint">全书统一事实档案：人物、关系、世界规则、时间线、伏笔与剧情进度。生成新章节前自动读取，章节完成后可更新。</p>
+                        <div class="grid-2">
+                            <div class="form-group"><label class="form-label">选择小说项目</label><select class="form-select project-select" id="bible-project"><option value="">选择项目…</option></select></div>
+                            <div class="form-group"><label class="form-label">档案类型</label><select class="form-select" id="bible-tab-select"><option value="characters">人物档案</option><option value="foreshadowing">伏笔管理</option><option value="timeline">时间线</option><option value="relations">人物关系</option><option value="world">世界规则</option><option value="plot">剧情进度</option></select></div>
+                        </div>
+                        <div class="grid-2">
+                            <div class="form-group"><label class="form-label">新增/更新条目（JSON 或 键:值 行）</label><textarea class="form-textarea" id="bible-entry" rows="4" placeholder='{"name":"林小凡","identity":"主角","status":"凡人","location":"青云村"}'></textarea></div>
+                            <div class="form-group" style="align-self:flex-end;"><button class="btn btn-primary" id="btn-bible-add">➕ 添加条目</button><button class="btn btn-secondary" id="btn-bible-refresh">↻ 刷新</button></div>
+                        </div>
+                        <pre id="bible-output" style="margin-top:12px; white-space:pre-wrap; background:rgba(255,255,255,.6); border:1px solid var(--theme-border); border-radius:10px; padding:12px; max-height:480px; overflow:auto;">选择项目与档案类型后查看。</pre>
+                    </div>
+                </div>
+
+                <div class="page" id="page-reader">
+                    <div class="card">
+                        <div class="reader-page-head"><h2 class="card-title">🔊 章节朗读</h2><button class="btn btn-secondary" id="btn-reader-back" type="button" data-open-page="chapter-studio" data-owner-page="reader">← 返回章节创作台</button></div>
+                        <p class="page-hint">选择小说项目和起始章节，开始朗读后自动连续朗读后续章节，无需手动切换。</p>
+                        <div class="grid-3">
+                            <div class="form-group"><label class="form-label">小说项目</label><select class="form-select project-select" id="reader-project"><option value="">选择项目…</option></select></div>
+                            <div class="form-group"><label class="form-label">起始章节</label><select class="form-select" id="reader-chapter"><option value="">请先选择项目…</option></select></div>
+                            <div class="form-group"><label class="form-label">声音（甜美推荐晓晓）</label><select class="form-select" id="reader-voice"></select></div>
+                        </div>
+                        <div class="grid-3">
+                            <div class="form-group"><label class="form-label">语速（%）</label><input class="form-input" id="reader-rate" type="number" value="0" min="-50" max="100" step="5"></div>
+                            <div class="form-group" style="align-self:flex-end;"><button class="btn btn-primary" id="btn-reader-start">▶ 开始朗读（自动下一章）</button></div>
+                            <div class="form-group" style="align-self:flex-end;"><button class="btn btn-secondary" id="btn-reader-stop" disabled>⏹ 停止</button></div>
+                        </div>
+                        <div id="reader-status" class="page-hint" style="margin-top:10px;font-size:14px;">尚未开始</div>
+                        <div id="reader-chapter-list" style="margin-top:10px;max-height:280px;overflow:auto;border:1px solid var(--theme-border);border-radius:10px;padding:8px;"><p class="page-hint">选择项目后显示章节列表。</p></div>
+                    </div>
+                </div>
+
+                <div class="page" id="page-continue">
+                    <div class="card">
+                        <h2 class="card-title">🖋 续写章节</h2>
+                        <div class="grid-2">
+                            <div class="form-group"><label class="form-label">小说项目</label><select class="form-select project-select" id="continue-project"></select></div>
+                            <div class="form-group"><label class="form-label">目标字数</label><input class="form-input" id="continue-length" type="number" value="3000" min="300" max="20000"></div>
+                        </div>
+                        <div class="form-group"><label class="form-label">上一章/待续内容</label><textarea class="form-textarea tall-textarea" id="continue-source" placeholder="选择项目后会自动读取最后一章，也可以手动修改。"></textarea></div>
+                        <div class="form-group"><label class="form-label">后续走向</label><textarea class="form-textarea" id="continue-direction" placeholder="描述下一章冲突、人物目标、必须发生和禁止发生的内容。"></textarea></div>
+                        <button class="btn btn-primary" id="btn-continue">生成续写</button>
+                        <div class="form-group output-block"><label class="form-label">续写结果</label><textarea class="form-textarea tall-textarea" id="continue-output"></textarea><button class="btn btn-secondary" id="btn-save-continue">保存为下一章</button></div>
+                    </div>
+                </div>
+
+                <div class="page" id="page-consistency">
+                    <div class="card">
+                        <h2 class="card-title">🛡 一致性检查</h2>
+                        <p class="page-hint">核对角色姓名、身份、性别、境界、关系、世界规则、时间线和禁区；只报告问题，不自动篡改正文。</p>
+                        <div class="grid-2"><div class="form-group"><label class="form-label">小说项目</label><select class="form-select project-select" id="consistency-project"></select></div><div class="form-group"><label class="form-label">检查章节</label><select class="form-select" id="consistency-chapter"><option value="latest">最新章节</option><option value="all">全部章节</option></select></div></div>
+                        <button class="btn btn-primary" id="btn-check-consistency">开始检查</button>
+                        <button class="btn btn-secondary" id="btn-save-consistency">保存报告</button>
+                        <div class="form-group output-block"><label class="form-label">检查报告</label><textarea class="form-textarea tall-textarea" id="consistency-output" placeholder="报告将按严重、警告、建议三个级别列出"></textarea></div>
+                    </div>
+                </div>
+
+                <div class="page" id="page-storyboard">
+                    <div class="card">
+                        <h2 class="card-title">🎬 小说分镜</h2>
+                        <p class="page-hint">把章节拆成可用于配图或短视频的镜头卡，保存人物、场景、构图、动作、光线与画面提示词。</p>
+                        <div class="grid-3"><div class="form-group"><label class="form-label">小说项目</label><select class="form-select project-select" id="storyboard-project"></select></div><div class="form-group"><label class="form-label">章节</label><select class="form-select" id="storyboard-chapter"></select></div><div class="form-group"><label class="form-label">镜头数量</label><input class="form-input" id="storyboard-count" type="number" value="6" min="1" max="30"></div></div>
+                        <div class="form-group"><label class="form-label">画面风格</label><input class="form-input" id="storyboard-style" value="东方洪荒电影感，宏大尺度，写实国风"></div>
+                        <button class="btn btn-primary" id="btn-generate-storyboard">分析生成分镜</button><button class="btn btn-secondary" id="btn-save-storyboard">保存分镜</button>
+                        <div class="storyboard-grid" id="storyboard-output"><div class="empty-state">选择项目和章节后生成分镜</div></div>
+                    </div>
+                </div>
+
+                <div class="page" id="page-voice">
+                    <div class="card">
+                        <h2 class="card-title">🔊 本地配音</h2>
+                        <p class="page-hint">使用 Windows/Chromium 已安装语音在本机试听，不上传文本，也不需要登录。</p>
+                        <div class="grid-2"><div class="form-group"><label class="form-label">小说项目</label><select class="form-select project-select" id="voice-project"></select></div><div class="form-group"><label class="form-label">章节</label><select class="form-select" id="voice-chapter"></select></div></div>
+                        <div class="grid-3"><div class="form-group"><label class="form-label">声音</label><select class="form-select" id="voice-name"></select></div><div class="form-group"><label class="form-label">语速</label><input class="form-input" id="voice-rate" type="number" value="1" min="0.5" max="2" step="0.1"></div><div class="form-group"><label class="form-label">音调</label><input class="form-input" id="voice-pitch" type="number" value="1" min="0.5" max="2" step="0.1"></div></div>
+                        <div class="form-group"><label class="form-label">试听文本</label><textarea class="form-textarea tall-textarea" id="voice-text" placeholder="选择章节后自动载入，也可粘贴任意文本"></textarea></div>
+                        <button class="btn btn-primary" id="btn-voice-play">开始试听</button><button class="btn btn-danger" id="btn-voice-stop">停止</button>
+                    </div>
+                </div>
+
+                <div class="page" id="page-progress">
+                    <div class="card">
+                        <div class="progress-page-head">
+                            <h2 class="card-title">📊 项目进度</h2>
+                            <button class="btn btn-secondary" id="btn-refresh-workspace" type="button" title="重新读取磁盘上的项目、正文、大纲和设定">↻ 刷新全部数据</button>
+                        </div>
+                        <div class="form-group"><label class="form-label">小说项目</label><select class="form-select project-select" id="progress-project"></select></div>
+                        <div class="project-storage-bar">
+                            <div class="storage-setting-head">
+                                <label class="form-label">作品数据根目录（自动默认，可手动修改）</label>
+                                <span class="storage-mode-badge" id="storage-mode-badge">正在读取…</span>
+                            </div>
+                            <div class="storage-setting-row">
+                                <input class="form-input" id="workspace-storage-path" placeholder="例如 D:\\AI小说作品">
+                                <button class="btn btn-secondary" id="btn-select-storage-folder">选择位置</button>
+                                <button class="btn btn-primary" id="btn-apply-storage-folder">应用并迁移</button>
+                                <button class="btn btn-secondary" id="btn-restore-default-storage">恢复默认</button>
+                            </div>
+                            <p class="page-hint">默认路径由软件首次启动时自动建立；手动更改后会复制全部作品和设定并重启生效，旧目录暂时保留作为备份。</p>
+                            <div class="storage-divider"></div>
+                            <div class="project-storage-path-wrap">
+                                <label class="form-label">当前小说实际位置</label>
+                                <input class="form-input" id="project-storage-path" readonly placeholder="选择项目后显示真实目录">
+                                <p class="page-hint">这里显示所选小说的最终目录；若使用了磁盘映射，会显示映射后的真实位置。</p>
+                            </div>
+                            <div class="project-folder-actions">
+                                <button class="btn btn-secondary" id="btn-open-project-folder">打开作品文件夹</button>
+                                <button class="btn btn-secondary" id="btn-open-chapters-folder">打开正文文件夹</button>
+                                <button class="btn btn-secondary" id="btn-open-outlines-folder">打开大纲文件夹</button>
+                            </div>
+                        </div>
+                        <div class="progress-stats" id="project-progress-stats"></div>
+                        <div class="file-overview" id="project-file-overview"></div>
+                        <div class="chapter-editor-card">
+                            <div class="chapter-editor-head">
+                                <div>
+                                    <h3>章节正文编辑</h3>
+                                    <p>修改已生成正文并保存；默认由 AI 按最终正文自动重写对应章节大纲。</p>
+                                </div>
+                                <span class="chapter-sync-status" id="chapter-sync-status">请选择章节</span>
+                            </div>
+                            <div class="grid-2 chapter-editor-controls">
+                                <div class="form-group">
+                                    <label class="form-label">选择已生成章节</label>
+                                    <select class="form-select" id="progress-chapter-select"></select>
+                                </div>
+                                <label class="check-row chapter-auto-sync-option">
+                                    <input type="checkbox" id="chapter-auto-sync-outline" checked>
+                                    <span>保存正文时自动同步对应大纲</span>
+                                </label>
+                            </div>
+                            <div class="chapter-editor-split">
+                                <div class="form-group">
+                                    <label class="form-label">已完成章节正文</label>
+                                    <textarea class="form-textarea chapter-editor-text" id="progress-chapter-content" placeholder="选择章节后在这里查看或修改正文"></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" id="progress-outline-label">对应章节大纲</label>
+                                    <pre class="chapter-outline-view" id="progress-outline-content">选择章节后显示对应大纲</pre>
+                                </div>
+                            </div>
+                            <div class="chapter-editor-actions">
+                                <button class="btn btn-primary" id="btn-save-edited-chapter">保存正文并同步大纲</button>
+                                <button class="btn btn-secondary" id="btn-reload-edited-chapter">放弃修改，重新载入</button>
+                            </div>
+                            <p class="page-hint chapter-editor-note">同步成功前旧大纲不会被替换；旧大纲会自动备份到 storylines/backups。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- LLM配置页面 -->
+                <div class="page" id="page-llm">
+                    <div class="card">
+                        <h2 class="card-title">
+                            <svg><use href="../assets/icons/menu-icons.svg#icon-llm"></use></svg>
+                            AI 服务（API）
+                        </h2>
+
+                        <p style="color: #667085; margin: -4px 0 18px;">只连接你自己配置的接口，不含登录、扫码、会员、付费或客服模块。</p>
+
+                        <div class="form-group">
+                            <label class="form-label">接口提供商</label>
+                            <select class="form-select" id="llm-provider">
+                                <option value="">选择 API 提供商...</option>
+                            </select>
+                        </div>
+
+                        <div id="llm-config-form"></div>
+
+                        <button class="btn btn-primary" id="btn-save-llm">💾 保存到本机</button>
+                        <button class="btn btn-secondary" id="btn-test-llm">🧪 测试 API</button>
+                    </div>
+                </div>
+
+                <div class="page" id="page-tools">
+                    <section class="card tools-hub">
+                        <div class="tools-hub-heading"><span class="studio-kicker">TOOLS & SETTINGS</span><h2>工具与设置</h2><p>低频辅助功能集中放在这里，不打断主要创作流程。</p></div>
+                        <div class="tools-grid">
+                            <button class="tool-entry" data-open-page="originality"><svg><use href="../assets/icons/menu-icons.svg#icon-originality"></use></svg><strong>原创度检测</strong><span>检查与素材之间的表达和情节相似风险</span></button>
+                            <button class="tool-entry" data-open-page="progress"><svg><use href="../assets/icons/menu-icons.svg#icon-progress"></use></svg><strong>项目进度</strong><span>查看章节、大纲和正文完成情况</span></button>
+                            <button class="tool-entry" data-open-page="llm"><svg><use href="../assets/icons/menu-icons.svg#icon-llm"></use></svg><strong>AI服务</strong><span>配置模型接口和连接参数</span></button>
+                            <button class="tool-entry" data-open-page="about"><svg><use href="../assets/icons/menu-icons.svg#icon-about"></use></svg><strong>关于与更新</strong><span>版本信息、更新和本地安装</span></button>
+                            <button class="tool-entry" data-open-page="license"><svg><use href="../assets/icons/menu-icons.svg#icon-compare"></use></svg><strong>设备授权</strong><span>机器码查看与 license.key 激活</span></button>
+                        </div>
+                    </section>
+                </div>
+
+                <div class="page" id="page-license">
+                    <section class="card">
+                        <span class="studio-kicker">LICENSE & ACTIVATION</span>
+                        <h2>🔐 设备授权激活</h2>
+                        <p class="page-hint">本软件采用「机器码 + 授权文件」方式绑定设备，防止安装包被随意传播。一个激活码只绑定一台设备。</p>
+                        <div class="license-row">
+                            <span class="form-label">本机机器码</span>
+                            <code class="license-machine" id="lic-machine">读取中…</code>
+                            <button class="btn btn-secondary btn-sm" id="btn-lic-copy">📋 复制机器码</button>
+                            <button class="btn btn-secondary btn-sm" id="btn-lic-refresh" title="硬件信息变化时点此重新采集">🔄 刷新</button>
+                        </div>
+                        <div class="license-status" id="lic-status">检测中…</div>
+                        <div class="license-actions">
+                            <button class="btn btn-primary" id="btn-lic-import">📄 导入授权文件 license.key</button>
+                        </div>
+                        <p class="page-hint" style="margin-top:10px;">激活流程：① 打开「AI小说系统·机器码授权工具」→ 复制本机机器码 → ② 把机器码发给管理员生成专属 license.key → ③ 点击「导入授权文件」选择收到的 license.key。</p>
+                    </section>
+                </div>
+
+                <!-- 关于页面 -->
+                <div class="page" id="page-about">
+                    <div class="card">
+                        <h2 class="card-title">
+                            <svg><use href="../assets/icons/menu-icons.svg#icon-about"></use></svg>
+                            关于
+                        </h2>
+                        <div class="about-layout">
+                            <div class="about-summary">
+                            <img src="../logo.png" alt="Logo" style="width: 120px; height: 120px; margin-bottom: 20px;">
+                            <h1 style="font-size: 32px; color: #667eea; margin-bottom: 10px;">AI小说IP孵化平台</h1>
+                            <p style="font-size: 16px; color: #666; margin-bottom: 30px;">本地优先 · 自备 API · 无账号体系</p>
+                            <div class="about-info-box">
+                                <p style="margin: 10px 0;"><strong>版本：</strong><span id="about-version">2.24.55-api</span></p>
+                                <p style="margin: 10px 0;"><strong>运行方式：</strong>纯 API，本地保存项目和配置</p>
+                                <p style="margin: 10px 0;"><strong>隐私：</strong>无登录、无扫码、无会员、无客服后台</p>
+                                <p style="margin: 10px 0;"><strong>项目上下文：</strong>章节大纲、人物状态、世界设定、前文衔接</p>
+                            </div>
+                            </div>
+                            <div class="updater-panel">
+                                <div class="updater-heading">
+                                    <div><h3>软件更新</h3><p>支持远程自动检查，也可选择本地安装包覆盖升级。作品数据不会随卸载或更新删除。</p></div>
+                                    <span id="updater-state" class="updater-state">正在读取配置…</span>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">远程更新清单地址</label>
+                                    <input class="form-input" id="updater-manifest-url" placeholder="https://你的地址/update-manifest.json">
+                                    <p class="page-hint">清单需包含 version、url、sha256、notes；下载地址必须使用 HTTPS。</p>
+                                </div>
+                                <label class="check-row updater-auto-option"><input type="checkbox" id="updater-auto-check"><span>启动软件时自动检查更新（发现新版后先询问）</span></label>
+                                <div class="updater-actions">
+                                    <button class="btn btn-secondary" id="btn-save-update-settings">保存更新设置</button>
+                                    <button class="btn btn-primary" id="btn-check-update">检查远程更新</button>
+                                    <button class="btn btn-secondary" id="btn-select-local-update">选择本地安装包</button>
+                                    <button class="btn btn-primary" id="btn-download-update" disabled>下载新版</button>
+                                    <button class="btn btn-danger" id="btn-install-update" disabled>立即覆盖安装</button>
+                                </div>
+                                <div class="update-progress" id="update-progress"><div id="update-progress-bar"></div></div>
+                                <div class="updater-result" id="updater-result">尚未检查更新。</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../components/app-init.js"></script>
+    <script src="../components/modal.js"></script>
+    <script src="../components/window-controls.js"></script>
+    <script src="../components/menu-handler.js"></script>
+    <script src="../components/prompt-handler.js"></script>
+    <script src="../components/outline-handler.js"></script>
+    <script src="../components/generate-handler.js"></script>
+    <script src="../components/settings-handler.js"></script>
+    <script src="../components/settings-visual-handler.js"></script>
+    <script src="../components/workbench-handler.js"></script>
+    <script src="../components/chapter-studio-handler.js"></script>
+    <script src="../components/long-storyline-handler.js"></script>
+    <script src="../components/review-handler.js"></script>
+    <script src="../components/ip-incubation-handler.js"></script>
+    <script src="../components/ip-import-handler.js"></script>
+    <script src="../components/workspace-handler.js"></script>
+    <script src="../components/novel-studio-handler.js"></script>
+    <script src="../components/flow-workbench-handler.js"></script>
+    <script src="../components/creative-draw-handler.js"></script>
+    <script src="../components/reader-handler.js"></script>
+    <script src="../components/advanced-tools-handler.js"></script>
+    <script src="../components/llm-handler.js"></script>
+    <script src="../components/license-handler.js"></script>
+    <script src="../components/about-handler.js"></script>
+</body>
+</html>
+

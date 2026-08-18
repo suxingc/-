@@ -1,0 +1,24 @@
+const assert = require('assert');
+const fs = require('fs');
+const os = require('os');
+const path = require('path');
+const ReviewPromptLearning = require('../src/utils/review-prompt-learning');
+
+const root = fs.mkdtempSync(path.join(os.tmpdir(), 'review-learning-'));
+const manager = new ReviewPromptLearning(root);
+const project = '去AI味测试';
+manager.saveComparison(project, 3, { original: '他感到无比震惊，仿佛被雷击中。', revised: '他扶住桌沿，指节泛白。', rules: '少直接解释情绪，优先用动作反应呈现。' });
+const data = manager.load(project);
+assert.strictEqual(data.comparisons.length, 1);
+assert(data.comparisons[0].rules.includes('动作反应'));
+assert.strictEqual(data.activeRules, '', '对比结果必须由作者确认后才能反哺创作');
+manager.applyRules(project, '对话后少用“说道”，让动作承担语气。', 4);
+assert(manager.contextForPrompt(project).includes('审核反哺的项目写作规则'));
+assert(manager.contextForPrompt(project).includes('不允许复制原章节的具体人名'));
+manager.saveHumanDraft(project, 5, '这是作者尚未完成的人工抄写稿。');
+assert.strictEqual(manager.loadHumanDraft(project, 5), '这是作者尚未完成的人工抄写稿。', '人工抄写稿必须可以断点续写');
+manager.applyRules(project, '减少同义反复；对话后少用“说道”。', 5);
+const evolved = manager.load(project);
+assert(evolved.skillVersions.length >= 2, '每次确认的写作 Skill 都必须保留版本记录');
+assert(evolved.activeRules.includes('减少同义反复'), '新一章学习的规则必须进入当前项目 Skill');
+console.log('review prompt learning tests passed');
