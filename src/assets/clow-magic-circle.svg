@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" fill="none">
+  <defs>
+    <linearGradient id="gold" x1="110" y1="80" x2="680" y2="720" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF3B0"/><stop offset=".42" stop-color="#E9B949"/><stop offset="1" stop-color="#A66A18"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <g stroke="url(#gold)" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)">
+    <circle cx="400" cy="400" r="348" stroke-width="7"/>
+    <circle cx="400" cy="400" r="318" stroke-width="2" stroke-dasharray="4 14"/>
+    <circle cx="400" cy="400" r="274" stroke-width="5"/>
+    <circle cx="400" cy="400" r="222" stroke-width="2"/>
+    <path d="M400 129 474 298 657 315 520 438 559 617 400 526 241 617 280 438 143 315 326 298Z" stroke-width="5"/>
+    <path d="m400 178 58 132 144 14-108 96 31 141-125-72-125 72 31-141-108-96 144-14Z" stroke-width="2"/>
+    <path d="M400 178v444M178 400h444M243 243l314 314M557 243 243 557" stroke-width="1.5" opacity=".7"/>
+    <circle cx="400" cy="400" r="112" stroke-width="4"/>
+    <circle cx="400" cy="400" r="78" stroke-width="2" stroke-dasharray="2 10"/>
+    <path d="M400 338 416 384 462 400 416 416 400 462 384 416 338 400 384 384Z" stroke-width="4"/>
+    <g stroke-width="4">
+      <circle cx="400" cy="92" r="17"/><path d="M400 63v-18M400 139v-18M371 92h-18M447 92h-18"/>
+      <path d="M400 708a34 34 0 1 1 0-68 27 27 0 1 0 0 68Z"/>
+      <path d="M92 400 111 389 130 400 111 411Z"/>
+      <path d="M708 400 689 389 670 400 689 411Z"/>
+    </g>
+    <g fill="url(#gold)" stroke="none">
+      <circle cx="182" cy="182" r="7"/><circle cx="618" cy="182" r="7"/><circle cx="182" cy="618" r="7"/><circle cx="618" cy="618" r="7"/>
+      <circle cx="400" cy="52" r="5"/><circle cx="748" cy="400" r="5"/><circle cx="400" cy="748" r="5"/><circle cx="52" cy="400" r="5"/>
+    </g>
+  </g>
+</svg>

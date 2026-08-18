@@ -1,0 +1,43 @@
+{
+  "version": "9.0.0",
+  "description": "小说配音音色配置（msedge-tts）",
+  "lastUpdate": "2026-08-02T08:55:50.439Z",
+  "voices": [
+    {
+      "id": "female_1",
+      "name": "晓晓（女声）",
+      "gender": "female",
+      "edgeVoice": "zh-CN-XiaoxiaoNeural"
+    },
+    {
+      "id": "female_2",
+      "name": "晓依（女声）",
+      "gender": "female",
+      "edgeVoice": "zh-CN-XiaoyiNeural"
+    },
+    {
+      "id": "female_3",
+      "name": "晓萱（女声）",
+      "gender": "female",
+      "edgeVoice": "zh-CN-XiaoxuanNeural"
+    },
+    {
+      "id": "male_1",
+      "name": "云扬（男声）",
+      "gender": "male",
+      "edgeVoice": "zh-CN-YunyangNeural"
+    },
+    {
+      "id": "male_2",
+      "name": "云希（男声）",
+      "gender": "male",
+      "edgeVoice": "zh-CN-YunxiNeural"
+    },
+    {
+      "id": "male_3",
+      "name": "云健（男声）",
+      "gender": "male",
+      "edgeVoice": "zh-CN-YunjianNeural"
+    }
+  ]
+}

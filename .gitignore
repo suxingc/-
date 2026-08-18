@@ -1,0 +1,20 @@
+node_modules/
+dist/
+diagnostics/
+userdata/
+
+*.log
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
+
+# Electron Builder caches and unpacked artifacts
+release/
+out/
+
+# Local editor and environment files
+.env
+.env.*
+.idea/
+.vscode/
