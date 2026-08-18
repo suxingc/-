@@ -1,0 +1,141 @@
+{
+  "name": "ai-novel-writer-api",
+  "version": "2.24.54-api",
+  "description": "从一句创意到小说、漫画分镜与IP资产管理的本地AI孵化平台",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "chcp 65001 && electron .",
+    "prebuild": "node scripts/build-license-rtf.js",
+    "test:safe-output": "node tests/safe-output.test.js",
+    "test:chapter-title": "node tests/chapter-title.test.js",
+    "test:persistent-data": "node tests/persistent-data.test.js",
+    "test:creative-draw": "node tests/creative-draw.test.js && node tests/creative-draw-engine.test.js && node tests/creative-foundation.test.js",
+    "test:creative-theme-category": "node tests/creative-theme-category.test.js && node tests/foundation-category-sync.test.js",
+    "test:foundation-category-sync": "node tests/foundation-category-sync.test.js",
+    "test:outline-workflow": "node tests/outline-workflow.test.js",
+    "test:ip-incubation": "node tests/ip-incubation.test.js",
+    "test:ip-import": "node tests/ip-import.test.js",
+    "test:ip-interface": "node tests/ip-interface.test.js",
+    "test:outline-draft-persistence": "node tests/outline-draft-persistence.test.js",
+    "test:windows-identity": "node tests/windows-app-identity.test.js",
+    "test:interaction-latency": "node tests/interaction-latency.test.js",
+    "test:startup-performance": "node tests/startup-performance.test.js",
+    "test:app-state-performance": "node tests/app-state-performance.test.js",
+    "test:version-sync": "node tests/version-sync.test.js",
+    "test:magic-theme": "node tests/magic-theme.test.js",
+    "test:page-layout": "node tests/page-layout.test.js",
+    "test:chapter-recipe": "node tests/chapter-recipe.test.js",
+    "test:chapter-studio-interface": "node tests/chapter-studio-interface.test.js",
+    "test:chapter-archive-parser": "node tests/chapter-archive-parser.test.js",
+    "test:chapter-recovery": "node tests/chapter-recovery.test.js",
+    "test:long-storyline": "node tests/long-storyline.test.js && node tests/long-storyline-interface.test.js",
+    "test:story-canvas": "node tests/story-canvas.test.js",
+    "test:chapter-storyline": "node tests/chapter-storyline.test.js && node tests/long-storyline.test.js && node tests/long-storyline-interface.test.js",
+    "test:chapter-outline-sync": "node tests/chapter-outline-sync.test.js",
+    "test:update-manager": "node tests/update-manager.test.js",
+    "test:prompt-persistence": "node tests/prompt-persistence.test.js",
+    "test:workspace-refresh": "node tests/workspace-refresh.test.js",
+    "test:global-refresh-menu": "node tests/global-refresh-menu.test.js",
+    "test:refresh-state": "node tests/refresh-state.test.js",
+    "test:chapter-progress": "node tests/chapter-progress.test.js",
+    "test:workbench": "node tests/workbench.test.js",
+    "test:natural-pacing": "node tests/natural-pacing.test.js",
+    "test:outline-content-compat": "node tests/outline-content-compat.test.js",
+    "test:llm-retry": "node tests/llm-retry.test.js",
+    "test:story-archive": "node tests/story-archive.test.js",
+    "test:continuity-planner": "node tests/continuity-planner.test.js",
+    "test:writing-prompt-library": "node tests/writing-prompt-library.test.js && node tests/prompt-library-interface.test.js",
+    "test:prompt-library-interface": "node tests/prompt-library-interface.test.js",
+    "test:novel-tools": "node tests/novel-tools.test.js",
+    "test:tts-engine": "node tests/tts-engine.test.js",
+    "test": "npm run test:settings-visual-schema && npm run test:ip-incubation && npm run test:ip-import && npm run test:ip-interface && npm run test:chapter-title && npm run test:outline-workflow && npm run test:natural-pacing && npm run test:outline-content-compat && npm run test:llm-retry && npm run test:model-json-parser && npm run test:workflow-normalizer && npm run test:workflow-response-parser && npm run test:writing-prompt-library && npm run test:flow-source-segments && npm run test:story-archive && npm run test:novel-tools && npm run test:tts-engine && npm run test:outline-draft-persistence && npm run test:chapter-outline-sync && npm run test:chapter-progress && npm run test:workbench && npm run test:chapter-recipe && npm run test:chapter-archive-parser && npm run test:chapter-recovery && npm run test:chapter-studio-interface && npm run test:story-canvas && npm run test:chapter-storyline && npm run test:prompt-persistence && npm run test:update-manager && npm run test:windows-identity && npm run test:interaction-latency && npm run test:startup-performance && npm run test:app-state-performance && npm run test:version-sync && npm run test:magic-theme && npm run test:page-layout && npm run test:workspace-refresh && npm run test:global-refresh-menu && npm run test:refresh-state && npm run test:safe-output && npm run test:persistent-data && npm run test:creative-draw && npm run test:creative-theme-category && npm run test:foreshadow-tracker && npm run test:creation-plan && npm run test:element10 && npm run test:chapter-quality && npm run test:license-manager && npm run test:installer-activation-persistence && npm run test:installer-force-close && npm run test:chapter-timeline && npm run test:content-review && npm run test:review-interface && npm run test:novel-settings-interface && npm run test:system-architecture-interface && npm run test:project-context && npm run test:security-hardening",
+    "snapshot": "node scripts/export-current-settings.js",
+    "build": "electron-builder",
+    "test:foreshadow-tracker": "node tests/foreshadow-tracker.test.js",
+    "test:creation-plan": "node tests/creation-plan.test.js",
+    "test:element10": "node tests/novel-element10.test.js",
+    "test:chapter-quality": "node tests/chapter-quality.test.js",
+    "test:license-manager": "node tests/license-manager.test.js",
+    "test:installer-activation-persistence": "node tests/installer-activation-persistence.test.js",
+    "test:installer-force-close": "node tests/installer-force-close.test.js",
+    "test:chapter-timeline": "node tests/chapter-timeline.test.js",
+    "test:content-review": "node tests/content-review.test.js",
+    "test:review-interface": "node tests/review-interface.test.js",
+    "test:novel-settings-interface": "node tests/novel-settings-interface.test.js",
+    "test:settings-visual-schema": "node tests/settings-visual-schema.test.js",
+    "test:system-architecture-interface": "node tests/system-architecture-interface.test.js",
+    "test:project-context": "node tests/project-context.test.js",
+    "test:model-json-parser": "node tests/model-json-parser.test.js",
+    "test:workflow-normalizer": "node tests/workflow-normalizer.test.js",
+    "test:workflow-response-parser": "node tests/workflow-response-parser.test.js",
+    "test:flow-source-segments": "node tests/flow-source-segments.test.js",
+    "test:security-hardening": "node tests/security-hardening.test.js"
+  },
+  "keywords": [
+    "electron",
+    "ai",
+    "novel",
+    "writer"
+  ],
+  "author": "AI小说IP孵化平台",
+  "company": "",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^28.3.3",
+    "electron-builder": "^24.9.1",
+    "javascript-obfuscator": "^4.1.0"
+  },
+  "dependencies": {
+    "adm-zip": "^0.6.0",
+    "axios": "^1.6.2",
+    "iconv-lite": "^0.7.3",
+    "msedge-tts": "^2.0.7"
+  },
+  "build": {
+    "appId": "com.ainovel.writer.desktop.v2",
+    "productName": "AI小说IP孵化平台",
+    "artifactName": "AI小说IP孵化平台安装包-v${version}.${ext}",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "docs/*.md",
+      "!src/**/*.js.bak"
+    ],
+    "asar": false,
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "src/logo.ico"
+    },
+    "nsis": {
+      "guid": "a3ce3e73-8a54-575d-9b29-743fb89b0627",
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": "always",
+      "createStartMenuShortcut": true,
+      "shortcutName": "AI小说IP孵化平台",
+      "uninstallDisplayName": "AI小说IP孵化平台",
+      "license": "build/license.rtf",
+      "installerIcon": "src/logo.ico",
+      "uninstallerIcon": "src/logo.ico",
+      "installerHeaderIcon": "src/logo.ico",
+      "deleteAppDataOnUninstall": false,
+      "runAfterFinish": true,
+      "include": "build/activation.nsh"
+    },
+    "extraResources": [
+      {
+        "from": "build/license-tools/MachineCodeGen.exe",
+        "to": "license-tools/MachineCodeGen.exe"
+      },
+      {
+        "from": "build/close-running-app.ps1",
+        "to": "close-running-app.ps1"
+      }
+    ]
+  }
+}

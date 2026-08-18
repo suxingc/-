@@ -1,0 +1,42 @@
+:root { --primary:#7e22ce; --primary2:#c0268c; --text:#35263f; --muted:#75687e; --border:#e6d7f1; --surface:#fff; --soft:#faf6fd; }
+* { box-sizing: border-box; }
+body { margin:0; background:linear-gradient(135deg,#f8f0fc,#fff7fb); color:var(--text); font-family:"Microsoft YaHei UI","Segoe UI",sans-serif; }
+button,input,select,textarea { font:inherit; }
+button { min-height:44px; padding:0 16px; border-radius:10px; cursor:pointer; touch-action:manipulation; }
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible { outline:3px solid rgba(126,34,206,.22); outline-offset:1px; }
+.primary { border:0; background:linear-gradient(100deg,var(--primary),var(--primary2)); color:#fff; font-weight:700; }
+.secondary { border:1px solid #d8b4fe; background:#fff; color:var(--primary); font-weight:700; }
+.planner-header { position:sticky; top:0; z-index:10; display:flex; align-items:center; justify-content:space-between; gap:20px; padding:18px 28px; border-bottom:1px solid var(--border); background:rgba(255,255,255,.97); }
+.planner-header span { color:var(--primary); font-size:10px; font-weight:800; letter-spacing:.14em; }
+.planner-header h1 { margin:3px 0; font-size:22px; }
+.planner-header p { margin:0; color:var(--muted); font-size:12px; }
+.planner-header-actions { display:flex; align-items:center; gap:12px; }
+#planner-save-state { color:var(--muted); letter-spacing:0; }
+.planner-tabs { display:flex; gap:6px; padding:14px 28px 0; }
+.planner-tabs button { border:1px solid transparent; background:transparent; color:var(--muted); font-weight:700; }
+.planner-tabs button.active { border-color:#d8b4fe; background:#fff; color:var(--primary); }
+main { padding:18px 28px 32px; }
+.planner-panel { display:none; }
+.planner-panel.active { display:block; }
+.panel-heading,.split-heading { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; margin-bottom:14px; }
+.panel-heading h2,.split-heading h2 { margin:0 0 5px; font-size:19px; }
+.panel-heading p,.split-heading p { margin:0; color:var(--muted); font-size:13px; }
+.scene-heading { margin-top:28px; }
+.record-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+.record-list.compact { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.record-card { min-width:0; padding:16px; border:1px solid var(--border); border-radius:14px; background:var(--surface); box-shadow:0 8px 24px rgba(80,35,100,.05); }
+.record-head { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:12px; }
+.record-head strong { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.record-head button { min-height:36px; padding:0 10px; border:0; background:#fff1f2; color:#b42318; }
+.inline-fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.field-grid,.story-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+label { display:grid; gap:5px; color:#55475e; font-size:12px; font-weight:700; }
+input,select,textarea { width:100%; min-height:42px; padding:9px 11px; border:1px solid #dcc9eb; border-radius:9px; background:#fff; color:var(--text); font-weight:400; }
+textarea { min-height:76px; resize:vertical; line-height:1.6; }
+.wide { grid-column:1/-1; }
+.story-grid { padding:18px; border:1px solid var(--border); border-radius:14px; background:#fff; }
+.story-grid textarea { min-height:105px; }
+.empty { grid-column:1/-1; padding:34px; border:1px dashed #d8b4fe; border-radius:13px; background:rgba(255,255,255,.65); color:var(--muted); text-align:center; }
+@media(max-width:900px){.record-list,.record-list.compact{grid-template-columns:1fr}.planner-header{align-items:flex-start;flex-direction:column}.planner-header-actions{width:100%;justify-content:space-between}}
+@media(max-width:620px){main,.planner-header{padding-left:16px;padding-right:16px}.planner-tabs{padding-left:16px;overflow-x:auto}.field-grid,.story-grid,.inline-fields{grid-template-columns:1fr}.wide{grid-column:auto}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}

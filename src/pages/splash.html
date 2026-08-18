@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>正在开启万界</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --violet: #b79cff; --cyan: #75e9ff; --gold: #ffd98a; --ink: #090718; }
+        body {
+            width: 100vw;
+            height: 100vh;
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+            color: #fff;
+            font-family: "Microsoft YaHei", "Noto Sans SC", sans-serif;
+            background: transparent;
+        }
+        .splash {
+            position: relative;
+            width: 568px;
+            height: 368px;
+            overflow: hidden;
+            border: 1px solid rgba(183, 156, 255, .42);
+            border-radius: 26px;
+            background:
+                radial-gradient(circle at 29% 42%, rgba(105, 65, 198, .28), transparent 34%),
+                radial-gradient(circle at 78% 18%, rgba(40, 181, 214, .13), transparent 30%),
+                linear-gradient(145deg, #080716, #15102d 56%, #09071a);
+            box-shadow: 0 28px 80px rgba(3, 2, 14, .7), inset 0 0 58px rgba(93, 61, 160, .14);
+            animation: arrive .55s cubic-bezier(.2,.8,.2,1) both;
+        }
+        .splash::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            opacity: .35;
+            background-image:
+                radial-gradient(circle at 8% 18%, #fff 0 1px, transparent 1.5px),
+                radial-gradient(circle at 72% 30%, #bdefff 0 1px, transparent 1.5px),
+                radial-gradient(circle at 46% 84%, #d6c4ff 0 1px, transparent 1.5px),
+                radial-gradient(circle at 91% 77%, #fff 0 1px, transparent 1.5px);
+            background-size: 94px 86px, 133px 109px, 151px 128px, 117px 143px;
+            animation: stars 3.2s ease-in-out infinite alternate;
+        }
+        .mist { position: absolute; inset: -60%; background: conic-gradient(from 40deg, transparent, rgba(110,78,213,.13), transparent 34%, rgba(72,201,231,.08), transparent 70%); animation: drift 18s linear infinite; }
+        .layout { position: relative; z-index: 2; display: grid; grid-template-columns: 284px 1fr; height: 100%; align-items: center; padding: 30px 34px 28px 22px; }
+        .magic-stage { position: relative; width: 252px; height: 252px; display: grid; place-items: center; }
+        .magic-stage::before, .magic-stage::after { content: ""; position: absolute; border-radius: 50%; }
+        .magic-stage::before { width: 174px; height: 174px; background: rgba(119,80,214,.17); filter: blur(24px); animation: breathe 2.1s ease-in-out infinite; }
+        .magic-stage::after { width: 8px; height: 8px; background: #fff; box-shadow: 0 0 15px 5px var(--cyan), 0 0 44px 16px rgba(150,112,255,.65); }
+        .magic-circle { width: 240px; height: 240px; overflow: visible; filter: drop-shadow(0 0 7px rgba(142,209,255,.6)); }
+        .ring { fill: none; stroke-linecap: round; transform-origin: 120px 120px; }
+        .outer { animation: rotate 14s linear infinite; }
+        .middle { animation: rotateBack 9s linear infinite; }
+        .inner { animation: rotate 5.5s linear infinite; }
+        .rune { fill: var(--gold); font-size: 9px; letter-spacing: 4px; opacity: .88; }
+        .core-mark { fill: none; stroke: var(--cyan); stroke-width: 1.15; opacity: .8; animation: corePulse 1.8s ease-in-out infinite; transform-origin: 120px 120px; }
+        .node { fill: #fff; stroke: var(--violet); stroke-width: 2; animation: nodePulse 1.4s ease-in-out infinite alternate; }
+        .node:nth-of-type(2) { animation-delay: -.3s; } .node:nth-of-type(3) { animation-delay: -.7s; }
+        .copy { min-width: 0; padding-left: 3px; }
+        .eyebrow { margin-bottom: 8px; color: var(--cyan); font-size: 11px; letter-spacing: 4px; opacity: .85; }
+        h1 { margin: 0 0 8px; font-size: 29px; letter-spacing: 2px; font-weight: 700; text-shadow: 0 0 20px rgba(164,129,255,.38); }
+        .subtitle { margin-bottom: 28px; color: #b7b1cc; font-size: 13px; letter-spacing: 2px; }
+        .progress-meta { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 9px; color: #c9c3dd; font-size: 11px; }
+        .loading-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .progress-container { position: relative; width: 100%; height: 5px; overflow: hidden; background: rgba(255,255,255,.08); border-radius: 99px; }
+        .progress-bar { position: relative; width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #875ff2, #72e6ff, #ffd98a); box-shadow: 0 0 13px rgba(112,229,255,.6); transition: width .3s ease; }
+        .progress-bar::after { content: ""; position: absolute; right: 0; top: -3px; width: 11px; height: 11px; border-radius: 50%; background: #fff; box-shadow: 0 0 12px 4px var(--cyan); }
+        .version { margin-top: 13px; color: #746e8d; font-size: 10px; letter-spacing: 1px; }
+        @keyframes arrive { from { opacity: 0; transform: scale(.92); filter: blur(8px); } to { opacity: 1; transform: scale(1); filter: blur(0); } }
+        @keyframes rotate { to { transform: rotate(360deg); } }
+        @keyframes rotateBack { to { transform: rotate(-360deg); } }
+        @keyframes drift { to { transform: rotate(360deg); } }
+        @keyframes stars { from { opacity: .22; } to { opacity: .58; } }
+        @keyframes breathe { 50% { transform: scale(1.17); opacity: .62; } }
+        @keyframes corePulse { 50% { transform: scale(.88) rotate(30deg); stroke: var(--gold); opacity: 1; } }
+        @keyframes nodePulse { to { opacity: .42; r: 2; } }
+        @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; } }
+    </style>
+</head>
+<body>
+    <main class="splash">
+        <div class="mist"></div>
+        <div class="layout">
+            <div class="magic-stage" aria-hidden="true">
+                <svg class="magic-circle" viewBox="0 0 240 240">
+                    <defs>
+                        <path id="runePath" d="M120 120 m-92 0 a92 92 0 1 1 184 0 a92 92 0 1 1-184 0"/>
+                    </defs>
+                    <g class="ring outer" stroke="var(--violet)">
+                        <circle cx="120" cy="120" r="104" stroke-width="1.1" opacity=".68"/>
+                        <circle cx="120" cy="120" r="96" stroke-width=".7" stroke-dasharray="3 7" opacity=".74"/>
+                        <path d="M120 16 210 172 30 172Z" stroke-width=".8" opacity=".55"/>
+                        <path d="M120 224 30 68 210 68Z" stroke-width=".8" opacity=".55"/>
+                        <text class="rune" stroke="none"><textPath href="#runePath" startOffset="2%">大道无形 · 混沌初开 · 诸天演化 · 万法归一 · 心念成章 ·</textPath></text>
+                    </g>
+                    <g class="ring middle" stroke="var(--cyan)">
+                        <circle cx="120" cy="120" r="76" stroke-width="1" opacity=".76"/>
+                        <circle cx="120" cy="120" r="67" stroke-width=".65" stroke-dasharray="18 4 2 4"/>
+                        <rect x="72" y="72" width="96" height="96" stroke-width=".7" transform="rotate(45 120 120)" opacity=".6"/>
+                        <circle class="node" cx="120" cy="44" r="3"/><circle class="node" cx="186" cy="158" r="3"/><circle class="node" cx="54" cy="158" r="3"/>
+                    </g>
+                    <g class="ring inner" stroke="var(--gold)">
+                        <circle cx="120" cy="120" r="48" stroke-width=".75" stroke-dasharray="4 5"/>
+                        <path d="M120 73 161 144 79 144Z M120 167 79 96 161 96Z" stroke-width="1" opacity=".82"/>
+                    </g>
+                    <g class="core-mark">
+                        <circle cx="120" cy="120" r="29"/>
+                        <path d="M120 91v58M91 120h58M100 100l40 40M140 100l-40 40"/>
+                    </g>
+                </svg>
+            </div>
+            <section class="copy">
+                <div class="eyebrow">OPENING THE REALM</div>
+                <h1>AI小说IP孵化平台</h1>
+                <div class="subtitle">一个创意 · 孵化完整世界</div>
+                <div class="progress-meta"><span class="loading-text">正在唤醒创作空间…</span><span id="progress-number">0%</span></div>
+                <div class="progress-container"><div class="progress-bar"></div></div>
+                <div class="version" id="version">正在读取版本</div>
+            </section>
+        </div>
+    </main>
+    <script>
+        const { ipcRenderer } = require('electron');
+        const progressBar = document.querySelector('.progress-bar');
+        const loadingText = document.querySelector('.loading-text');
+        const progressNumber = document.getElementById('progress-number');
+        ipcRenderer.on('splash-progress', (_event, data) => {
+            const progress = Math.max(0, Math.min(100, Number(data.progress) || 0));
+            progressBar.style.width = `${progress}%`;
+            progressNumber.textContent = `${progress}%`;
+            loadingText.textContent = data.message || '正在开启创作空间…';
+        });
+        ipcRenderer.invoke('get-version').then(verData => {
+            if (verData?.version) document.getElementById('version').textContent = `VERSION ${verData.version}`;
+        });
+    </script>
+</body>
+</html>

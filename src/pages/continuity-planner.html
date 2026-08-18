@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>故事连续性规划</title>
+    <link rel="stylesheet" href="../styles/continuity-planner.css">
+</head>
+<body>
+    <header class="planner-header">
+        <div><span>STORY CONTINUITY BIBLE</span><h1>故事连续性规划</h1><p id="planner-project">正在读取项目…</p></div>
+        <div class="planner-header-actions"><span id="planner-save-state" aria-live="polite">尚未修改</span><button class="primary" id="btn-planner-save" type="button">保存并同步创作台</button></div>
+    </header>
+    <nav class="planner-tabs" aria-label="连续性规划分类">
+        <button class="active" data-tab="characters" type="button">人物一致性</button>
+        <button data-tab="locations" type="button">地点与场景</button>
+        <button data-tab="assets" type="button">关系·物品·势力</button>
+        <button data-tab="story" type="button">故事进展总账</button>
+    </nav>
+    <main>
+        <section class="planner-panel active" data-panel="characters">
+            <div class="panel-heading"><div><h2>人物一致性档案</h2><p>主角、配角和反派都记录“固定设定”与“最新变化”，生成时不得无理由改变。</p></div><button class="secondary" id="btn-add-character" type="button">＋ 添加人物</button></div>
+            <div class="record-list" id="character-list"></div>
+        </section>
+        <section class="planner-panel" data-panel="assets">
+            <div class="split-heading"><div><h2>人物关系动态</h2><p>关系会随章节发生亲疏、利益、情感、敌对和秘密变化。</p></div><button class="secondary" id="btn-add-relationship" type="button">＋ 添加关系</button></div>
+            <div class="record-list compact" id="relationship-list"></div>
+            <div class="split-heading scene-heading"><div><h2>重要物品</h2><p>持续追踪归属、位置、状态、能力、获得与消耗。</p></div><button class="secondary" id="btn-add-item" type="button">＋ 添加物品</button></div>
+            <div class="record-list compact" id="item-list"></div>
+            <div class="split-heading scene-heading"><div><h2>势力动态</h2><p>记录领导者、成员、目标、地盘、资源、关系与当前变化。</p></div><button class="secondary" id="btn-add-faction" type="button">＋ 添加势力</button></div>
+            <div class="record-list compact" id="faction-list"></div>
+        </section>
+        <section class="planner-panel" data-panel="locations">
+            <div class="split-heading"><div><h2>地点档案</h2><p>固定空间特征、规则和当前状态。</p></div><button class="secondary" id="btn-add-location" type="button">＋ 添加地点</button></div>
+            <div class="record-list compact" id="location-list"></div>
+            <div class="split-heading scene-heading"><div><h2>场景进度</h2><p>明确本章时间、地点、出场人物、氛围与事件进展。</p></div><button class="secondary" id="btn-add-scene" type="button">＋ 添加场景</button></div>
+            <div class="record-list compact" id="scene-list"></div>
+        </section>
+        <section class="planner-panel" data-panel="story">
+            <div class="panel-heading"><div><h2>故事进展总账</h2><p>每完成一章后更新变化，下一章会以这里记录的事实为准。</p></div></div>
+            <div class="story-grid">
+                <label>当前章节<input data-story-field="currentChapter" type="number" min="1"></label>
+                <label>故事当前时间<input data-story-field="currentTime" placeholder="例如：2026年3月19日 15:34"></label>
+                <label class="wide">故事最新进度<textarea data-story-field="progress" placeholder="已经发生到哪里，主线和支线分别推进到什么阶段"></textarea></label>
+                <label>已完成事件<textarea data-story-field="completedEvents" placeholder="已经发生且不可回滚的事实"></textarea></label>
+                <label>未解决线索与伏笔<textarea data-story-field="openThreads" placeholder="尚未解决的问题、秘密、承诺和伏笔"></textarea></label>
+                <label>下一步目标<textarea data-story-field="nextGoals" placeholder="下一章要推进的目标、阻碍和结果方向"></textarea></label>
+                <label>感情线<textarea data-story-field="emotionalLines" placeholder="关系阶段、亲疏变化、误会、承诺和情绪余波"></textarea></label>
+                <label>物品连续性<textarea data-story-field="itemContinuity" placeholder="重要物品归属、数量、损坏、获得与消耗"></textarea></label>
+                <label>服饰连续性<textarea data-story-field="clothingContinuity" placeholder="角色当前服饰、破损、换装及场合要求"></textarea></label>
+                <label>世界与环境变化<textarea data-story-field="worldChanges" placeholder="天气、季节、势力、规则、地点状态变化"></textarea></label>
+                <label>其他禁改说明<textarea data-story-field="notes" placeholder="AI生成时必须遵守的其他事实和禁区"></textarea></label>
+            </div>
+        </section>
+    </main>
+    <template id="character-template">
+        <article class="record-card character-card" data-record>
+            <div class="record-head"><strong data-record-title>未命名人物</strong><button data-delete type="button">删除</button></div>
+            <div class="field-grid character-fields">
+                <label>姓名<input data-field="name" placeholder="人物姓名"></label><label>剧情定位<select data-field="role"><option>主角</option><option>配角</option><option>反派</option><option>其他</option></select></label>
+                <label>具体身份<input data-field="identity" placeholder="职业、阶级、阵营身份"></label><label>性别与年龄<div class="inline-fields"><input data-field="gender" placeholder="性别"><input data-field="age" placeholder="年龄"></div></label>
+                <label>性格描述<textarea data-field="personality" placeholder="核心性格、行为习惯、底线与说话方式"></textarea></label><label>外貌特征<textarea data-field="appearance" placeholder="年龄感、体型、发型、显著特征"></textarea></label>
+                <label>当前服饰<textarea data-field="clothing" placeholder="衣着、颜色、状态、是否破损"></textarea></label><label>持有物品<textarea data-field="items" placeholder="物品、装备、数量、归属"></textarea></label>
+                <label>能力与限制<textarea data-field="abilities" placeholder="已掌握能力、等级、限制和代价"></textarea></label><label>实力与健康<div class="inline-fields"><input data-field="powerLevel" placeholder="实力/等级"><input data-field="health" placeholder="健康状态"></div></label>
+                <label>阵营/势力<input data-field="affiliation" placeholder="所属组织或立场"></label><label>当前位置<input data-field="location" placeholder="当前所在地点"></label>
+                <label>当前目标<textarea data-field="goal" placeholder="正在追求什么，为什么"></textarea></label><label>当前情绪<input data-field="emotion" placeholder="情绪及原因"></label>
+                <label>人物关系<textarea data-field="relationships" placeholder="与其他人物的关系、称呼、态度"></textarea></label><label>已知信息<textarea data-field="knownFacts" placeholder="此人物知道和不知道什么"></textarea></label>
+                <label>当前综合状态<textarea data-field="currentState" placeholder="人物在最新章节结束时的完整状态"></textarea></label><label>首次/最近出场<div class="inline-fields"><input data-field="firstAppearance" placeholder="首次出场章节"><input data-field="lastAppearance" placeholder="最近出场章节"></div></label>
+                <label class="wide">本章最新变化<textarea data-field="chapterChange" placeholder="身份、性格、服饰、物品、能力、位置、感情或目标发生了什么变化"></textarea></label>
+                <label class="wide">变化历史<textarea data-field="changeHistory" placeholder="按章节追加人物的重要变化，避免后续写回旧状态"></textarea></label>
+            </div>
+        </article>
+    </template>
+    <template id="location-template">
+        <article class="record-card" data-record><div class="record-head"><strong data-record-title>未命名地点</strong><button data-delete type="button">删除</button></div><div class="field-grid"><label>地点名称<input data-field="name"></label><label>地点类型<input data-field="type" placeholder="城市、房间、秘境等"></label><label>环境特征<textarea data-field="environment"></textarea></label><label>固定规则<textarea data-field="rules"></textarea></label><label>坐标/方位<input data-field="coordinates"></label><label>关联势力<input data-field="relatedFactions"></label><label>首次出现<input data-field="firstAppearance"></label><label>最新变化<input data-field="lastChange"></label><label class="wide">当前状态<textarea data-field="currentState" placeholder="天气、损坏、占领、开放状态等"></textarea></label></div></article>
+    </template>
+    <template id="scene-template">
+        <article class="record-card" data-record><div class="record-head"><strong data-record-title>未命名场景</strong><button data-delete type="button">删除</button></div><div class="field-grid"><label>场景名称<input data-field="name"></label><label>章节<input data-field="chapter"></label><label>时间<input data-field="time"></label><label>地点<input data-field="location"></label><label>出场人物<input data-field="participants"></label><label>氛围<input data-field="atmosphere"></label><label>事件进展<textarea data-field="eventProgress"></textarea></label><label>场景结果<textarea data-field="result"></textarea></label></div></article>
+    </template>
+    <template id="relationship-template"><article class="record-card" data-record><div class="record-head"><strong data-record-title>未命名关系</strong><button data-delete type="button">删除</button></div><div class="field-grid"><label>人物A<input data-field="from"></label><label>人物B<input data-field="to"></label><label>关系类型<input data-field="type"></label><label>当前状态<input data-field="status"></label><label>隐藏秘密<textarea data-field="secret"></textarea></label><label>最新变化<textarea data-field="change"></textarea></label><label>变化章节<input data-field="chapter"></label></div></article></template>
+    <template id="item-template"><article class="record-card" data-record><div class="record-head"><strong data-record-title>未命名物品</strong><button data-delete type="button">删除</button></div><div class="field-grid"><label>物品名称<input data-field="name"></label><label>持有人<input data-field="owner"></label><label>当前位置<input data-field="location"></label><label>当前状态<input data-field="status"></label><label>能力/作用<textarea data-field="ability"></textarea></label><label>来源<textarea data-field="origin"></textarea></label><label>重要性<input data-field="importance"></label><label>最新变化<textarea data-field="change"></textarea></label><label>变化章节<input data-field="chapter"></label></div></article></template>
+    <template id="faction-template"><article class="record-card" data-record><div class="record-head"><strong data-record-title>未命名势力</strong><button data-delete type="button">删除</button></div><div class="field-grid"><label>势力名称<input data-field="name"></label><label>领导者<input data-field="leader"></label><label>成员<textarea data-field="members"></textarea></label><label>目标<textarea data-field="goal"></textarea></label><label>地盘<input data-field="territory"></label><label>资源<textarea data-field="resources"></textarea></label><label>势力关系<textarea data-field="relationships"></textarea></label><label>当前状态<textarea data-field="currentState"></textarea></label><label>最新变化<textarea data-field="change"></textarea></label><label>变化章节<input data-field="chapter"></label></div></article></template>
+    <script src="../components/continuity-planner-handler.js"></script>
+</body>
+</html>
