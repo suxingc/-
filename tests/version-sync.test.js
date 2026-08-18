@@ -8,7 +8,7 @@ const lock = JSON.parse(fs.readFileSync(path.join(root, 'package-lock.json'), 'u
 const manifest = JSON.parse(fs.readFileSync(path.join(root, 'src/ver.json'), 'utf8'));
 const html = fs.readFileSync(path.join(root, 'src/pages/index.html'), 'utf8');
 
-assert.strictEqual(pkg.version, '2.24.54-api');
+assert.strictEqual(pkg.version, '2.24.55-api');
 assert.strictEqual(lock.version, pkg.version);
 assert.strictEqual(lock.packages[''].version, pkg.version);
 assert.strictEqual(manifest.version, pkg.version);

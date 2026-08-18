@@ -19,7 +19,10 @@ assert(html.includes('../components/flow-workbench-handler.js'), '必须加载�
 assert(html.includes('id="rewrite-book-file"') && html.includes(' hidden>'), '小说导入文件控件必须隐藏');
 const workspaceHandler = fs.readFileSync(path.join(root, 'src/components/workspace-handler.js'), 'utf8');
 assert(workspaceHandler.includes("getElementById('btn-rewrite-book-pick')?.addEventListener('click'"), '导入小说按钮必须显式打开文件选择器');
-assert(workspaceHandler.includes('rewriteBookFile.click()'), '导入小说按钮必须触发文件控件');
+assert(workspaceHandler.includes("ipcRenderer.invoke('novel:select-files')"), '导入小说按钮必须通过主进程打开文件选择器');
+const mainProcess = fs.readFileSync(path.join(root, 'src/main.js'), 'utf8');
+assert(mainProcess.includes("ipcMain.handle('novel:select-files'"), '主进程必须提供小说文件选择接口');
+assert(mainProcess.includes("properties: ['openFile', 'multiSelections']"), '小说文件选择器必须支持多选');
 assert(css.includes('.flow-workspace'), '缺少流程工作区样式');
 assert(css.includes('.flow-step-card'), '缺少分析步骤时间轴样式');
 assert(css.includes('.flow-source-segment'), '缺少章节正文分段标注样式');

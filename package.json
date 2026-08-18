@@ -1,6 +1,6 @@
 {
   "name": "ai-novel-writer-api",
-  "version": "2.24.54-api",
+  "version": "2.24.55-api",
   "description": "从一句创意到小说、漫画分镜与IP资产管理的本地AI孵化平台",
   "main": "src/main.js",
   "scripts": {

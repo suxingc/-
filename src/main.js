@@ -349,6 +349,18 @@ ipcMain.handle('storage:select-directory', async () => {
     return result.canceled ? null : result.filePaths[0];
 });
 
+ipcMain.handle('novel:select-files', async () => {
+    const result = await dialog.showOpenDialog(mainWindow || undefined, {
+        title: '选择要导入的小说',
+        properties: ['openFile', 'multiSelections'],
+        filters: [
+            { name: '小说文件', extensions: ['txt', 'docx', 'epub'] },
+            { name: '所有文件', extensions: ['*'] }
+        ]
+    });
+    return result.canceled ? [] : result.filePaths;
+});
+
 ipcMain.handle('storage:apply-directory', async (_event, requestedDirectory) => {
     const raw = String(requestedDirectory || '').trim();
     if (!raw || !path.isAbsolute(raw)) throw new Error('请输入完整的绝对路径，例如 D:\\AI小说作品。');

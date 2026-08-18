@@ -362,42 +362,55 @@
     }
 
     const rewriteBookFile = document.getElementById('rewrite-book-file');
-    document.getElementById('btn-rewrite-book-pick')?.addEventListener('click', () => {
-        if (!rewriteBookFile) {
-            const progress = document.getElementById('lib-progress');
-            if (progress) progress.textContent = '导入控件加载失败，请刷新页面后重试。';
-            return;
-        }
-        rewriteBookFile.value = '';
-        rewriteBookFile.click();
-    });
-
-    rewriteBookFile?.addEventListener('change', async event => {
-        const files = [...(event.target.files || [])];
+    async function importRewriteFiles(files) {
         if (!files.length) return;
         let imported = 0;
         const total = files.length;
         for (const file of files) {
             try {
-                const sourcePath = file.path; if (!sourcePath) throw new Error('无法读取所选文件路径。');
+                const sourcePath = String(file.path || file || '');
+                if (!sourcePath) throw new Error('无法读取所选文件路径。');
+                const sourceName = file.name || path.basename(sourcePath);
                 const { parseNovelFile } = require('../utils/novel-parser');
                 const parsed = parseNovelFile(sourcePath);
-                const bookName = safeLibraryName(path.parse(file.name).name);
+                const bookName = safeLibraryName(path.parse(sourceName).name);
                 const directory = path.join(rewriteLibraryRoot, bookName, 'chapters');
                 fs.mkdirSync(directory, { recursive: true });
                 parsed.chapters.forEach((chapter, index) => fs.writeFileSync(path.join(directory, `${String(index + 1).padStart(4, '0')}_${safeLibraryName(chapter.title)}.txt`), chapter.content, 'utf8'));
-                fs.writeFileSync(path.join(rewriteLibraryRoot, bookName, 'meta.json'), JSON.stringify({ name: bookName, sourceFile: file.name, format: parsed.format, chapterCount: parsed.chapters.length, importedAt: new Date().toISOString() }, null, 2), 'utf8');
+                fs.writeFileSync(path.join(rewriteLibraryRoot, bookName, 'meta.json'), JSON.stringify({ name: bookName, sourceFile: sourceName, format: parsed.format, chapterCount: parsed.chapters.length, importedAt: new Date().toISOString() }, null, 2), 'utf8');
                 imported += 1;
             } catch (error) {
                 const progress = document.getElementById('lib-progress');
-                if (progress) progress.textContent = `《${file.name}》导入失败：${error.message}`;
+                if (progress) progress.textContent = `《${file.name || path.basename(String(file.path || file || ''))}》导入失败：${error.message}`;
             }
         }
-        loadRewriteBooks(imported === 1 ? safeLibraryName(path.parse(files[0].name).name) : '');
+        const firstName = files[0].name || path.basename(String(files[0].path || files[0] || ''));
+        loadRewriteBooks(imported === 1 ? safeLibraryName(path.parse(firstName).name) : '');
         AppState.notify('libraryUpdated');
         const progress = document.getElementById('lib-progress');
         if (progress) progress.textContent = `导入完成：${imported}/${total} 本。可在上方列表管理，或在「单本解析 / 多书对比 / 融合创作」中使用。`;
         if (imported) await Modal.alert(`已导入 ${imported} 本书。`, '导入完成');
+    }
+
+    document.getElementById('btn-rewrite-book-pick')?.addEventListener('click', async () => {
+        const progress = document.getElementById('lib-progress');
+        if (progress) progress.textContent = '正在打开文件选择窗口…';
+        try {
+            const filePaths = await ipcRenderer.invoke('novel:select-files');
+            if (!filePaths.length) {
+                if (progress) progress.textContent = '已取消选择。';
+                return;
+            }
+            await importRewriteFiles(filePaths);
+        } catch (error) {
+            if (progress) progress.textContent = `无法打开文件选择窗口：${error.message}`;
+            await Modal.alert(error.message, '导入失败');
+        }
+    });
+
+    rewriteBookFile?.addEventListener('change', async event => {
+        const files = [...(event.target.files || [])];
+        await importRewriteFiles(files);
         event.target.value = '';
     });
     document.getElementById('rewrite-book-select')?.addEventListener('change', loadRewriteBookChapters);
